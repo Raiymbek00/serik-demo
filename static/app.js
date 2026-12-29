@@ -95,6 +95,110 @@ function face(mood){
   };
   return `<svg aria-hidden="true" class="face ${mood}" viewBox="0 0 56 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">${shapes[mood]}</svg>`;
 }
+Object.assign(words,{
+  tour:['Таныстыру','Презентация','Tour'],
+  tourPlay:['Жалғастыру','Продолжить','Resume'],
+  tourPause:['Кідірту','Пауза','Pause'],
+  tourAgain:['Қайталау','Повторить','Replay'],
+  tourBack:['Артқа','Назад','Back'],
+  tourScene:['Көрсетілім','Демонстрация','Preview'],
+  tourIn:['Дем алыңыз','Вдох','Breathe in'],
+  tourOut:['Дем шығарыңыз','Выдох','Breathe out'],
+  tourTitles:[
+    ['Сәлем, мен SERIK!','Көңіл күйіңіз қалай?','Бірге тыныстайық','Су ішетін уақыт','Фотоны көрсетейік','Қайырлы түн!'],
+    ['Привет, я SERIK!','Как вы сегодня?','Подышим вместе','Пора выпить воды','Фото на стене','Спокойной ночи!'],
+    ['Hi, I’m SERIK!','How are you today?','Breathe with me','Time for water','A photo on the wall','Good night!']
+  ],
+  tourLines:[
+    ['Мен үйдегі көмекшіңізбін. Пультпен бағытымды өзгертіп, бірден тоқтата аласыз.',
+     '«Бірге» бөлімінде көңіл күйіңізді таңдаңыз. Мен де сізбен бірге қуанамын.',
+     'Жарық шеңбері кеңейгенде дем алыңыз, кішірейгенде дем шығарыңыз.',
+     'Өзіңізге ыңғайлы уақытты таңдаңыз. Қолданба ашық тұрғанда еске салғыш шығады.',
+     'Проекторға сүйікті суретіңізді таңдап, жарықтығын реттеңіз.',
+     'Студияда кешке арналған жарық пен көзімнің түсін таңдай аласыз.'],
+    ['Я домашний помощник. С пульта можно задать мне направление и в любой момент остановить.',
+     'Отметьте настроение в разделе «Вместе». Я тоже улыбнусь, если у вас хороший день.',
+     'Когда круг растёт, медленно вдохните. Когда сужается, плавно выдохните.',
+     'Выберите удобное время. Пока приложение открыто, напоминание появится на экране.',
+     'Выберите снимок для проектора и настройте яркость. Здесь показан пример с горным озером.',
+     'В студии можно подобрать мягкую подсветку и выражение глаз для тихого вечера.'],
+    ['I’m your home companion. Use the remote to guide me and stop me at any time.',
+     'Choose a mood in Together. When you’re having a good day, I’ll smile with you.',
+     'Breathe in slowly as the circle grows. Breathe out gently as it shrinks.',
+     'Choose a time that works for you. A reminder appears while the app is open.',
+     'Choose a photo for the projector and adjust the brightness. Here’s a preview with a mountain lake.',
+     'In Studio, choose soft lighting and an expression for a quiet evening.']
+  ]
+});
+function openTour(){
+  release();
+  const titles=t('tourTitles'),lines=t('tourLines'),step=10000,total=step*titles.length;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const control=(action,label,art)=>'<button type="button" data-tour="'+action+'" aria-label="'+t(label)+'" title="'+t(label)+'">'+icon(art)+'</button>';
+  modal.innerHTML=`<section class="serik-tour" aria-label="${t('tour')}">
+    <div class="tour-head"><b>SERIK · ${t('tourScene')}</b>${control('close','close','x')}</div>
+    <div class="tour-land" aria-hidden="true"><i></i>${device.model()}<strong></strong></div>
+    <div class="tour-caption" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
+    <div class="tour-timeline">${titles.map(()=>'<i></i>').join('')}</div>
+    <div class="tour-foot"><time></time>${control('back','tourBack','chevron-right')}${control('toggle','tourPause','pause')}${control('next','next','chevron-right')}<span>1:00</span></div>
+  </section>`;
+  const view=$('.serik-tour',modal),bot=$('.bot',view),label=$('.tour-land strong',view);
+  const toggle=$('[data-tour=toggle]',view),bars=view.querySelectorAll('.tour-timeline i');
+  let ms=0,last=performance.now(),scene=-1,paused=false,frame;
+  const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  function paint(){
+    const i=Math.min(titles.length-1,Math.floor(ms/step)),f=(ms-i*step)/step;
+    if(scene!==i){
+      scene=i;view.dataset.scene=i;
+      $('h2',view).textContent=titles[i];$('p',view).textContent=lines[i];
+      $('[data-tour=back]',view).disabled=i===0;
+      $('[data-tour=next]',view).disabled=i===titles.length-1;
+      const iris=['#54f6eb','#ff94af','#62ffdf','#73cdff','#ffdc46','#ccacff'][i];
+      device.syncBot(bot,{...defaults,iris,custom:iris},['listening','joy','calm','wow','joy','sleep'][i],'classic');
+    }
+    const breath=(1-Math.cos(f*2*Math.PI))/2;
+    if(i===2)view.style.setProperty('--breath',reduced?1:0.68+breath*.32);
+    bot.style.translate=!reduced&&i===0?(11*Math.sin(Math.min(1,f/.72)*2*Math.PI))+'% 0':'0 0';
+    const cue=i===2?t(f<.5?'tourIn':'tourOut'):i===3?'09:00':i===0&&f>=.72?t('stop'):'';
+    if(label.textContent!==cue)label.textContent=cue;
+    const clock=stamp(Math.floor(ms/1000));
+    if($('time',view).textContent!==clock)$('time',view).textContent=clock;
+    bars.forEach((bar,j)=>bar.style.setProperty('--portion',j<i?1:j===i?f:0));
+    const state=ms===total?'tourAgain':paused?'tourPlay':'tourPause';
+    if(toggle.dataset.state!==state){
+      toggle.dataset.state=state;toggle.title=t(state);toggle.setAttribute('aria-label',t(state));
+      toggle.innerHTML=state==='tourAgain'?t(state):icon(paused?'play':'pause');
+    }
+    view.classList.toggle('paused',paused);
+  }
+  function tick(now){
+    if(!view.isConnected||!modal.open)return;
+    ms=Math.min(total,ms+Math.max(0,now-last));last=now;
+    if(ms===total)paused=true;
+    paint();
+    if(!paused)frame=requestAnimationFrame(tick);
+  }
+  function resume(){
+    cancelAnimationFrame(frame);last=performance.now();paint();
+    if(!paused)frame=requestAnimationFrame(tick);
+  }
+  view.onclick=e=>{
+    const action=e.target.closest('[data-tour]')?.dataset.tour;
+    if(!action)return;
+    if(action==='close')return modal.close();
+    if(action==='toggle'){if(ms===total)ms=0;paused=!paused}
+    else ms=(scene+(action==='next'?1:-1))*step;
+    resume();
+  };
+  function visibility(){if(document.hidden){paused=true;resume()}}
+  document.addEventListener('visibilitychange',visibility);
+  modal.addEventListener('close',()=>{
+    cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);
+  },{once:true});
+  modal.showModal();resume();
+}
+
+
 function stageLighting(){return personalize.world()}
 const voiceWave='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g><path d="M2 11v2m4-6v10"/></g><g><path d="M10 3v18m4-13v8"/></g><g><path d="M18 5v14m4-9v4"/></g></svg>';
 function hero(){
@@ -105,6 +209,7 @@ function hero(){
         <strong translate="no">SERIK</strong>
         <span class="online" role="status"><b></b>${t(connected?'serverOnline':'serverOffline')}</span>
         <span class="telemetry">${icon('wifi')}<span class="battery" title="${t('battery')}"></span><span class="charge"></span></span>
+        ${btn('tour','tour',icon('play')+t('tour'),'tour-start')}
       </div>
       <div class="footprint" aria-hidden="true"></div>
       <button type="button" data-do="voice" tabindex="-1" class="talk-target" aria-label="${t('voicePanel')}"></button>
@@ -415,6 +520,7 @@ screenBox.addEventListener('click',endShow);
 async function action(button){
   const [key,v,id]=button.dataset.do.split(':');
   switch(key){
+    case 'tour':openTour();break;
     case 'theme':erzhanTheme.toggle(button);break;
     case 'look':personalize.open();break;
     case 'foldRail':personalize.toggleRail();break;
