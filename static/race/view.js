@@ -144,6 +144,11 @@ function outside(p,q,n){
    let k=a*wall,x=p.x+k*p.s,s=p.s,y=p.y;
    if((x<-s*3.2&&q.x+k*q.s<0&&a<0)||(x>W+s*3.2&&q.x+k*q.s>W&&a>0))continue;
    const color=a>0?'#ff3b91':'#42eaff';
+   if(p.d>112&&!tunnel&&!bridge){
+    strip('#222140',p,q,k,k,0,.95);
+    strip(color,p,q,k,k,.6,.81);
+    continue;
+   }
    strip(n%3?'#1a1a36':'#2e2747',p,q,k,k,0,.95);
    strip('#656489',p,q,k,k+a*.24,.95,.95);
    strip(color,p,q,k,k,.67,.758);
@@ -210,7 +215,7 @@ function drawWorld(){
  }
  let start=Math.floor(g.z/4)-Math.ceil(cz/4),end=start+82,segments=[];
  for(let n=start;n<=end;n++)segments.push(project(n*4-g.z));
- const base=segments.at(-1);
+
  c.save();c.beginPath();
  for(let p of segments)c.lineTo(p.x-p.s*7.82,p.y);
  for(let i=segments.length-1;i>=0;i--){let p=segments[i];c.lineTo(p.x+p.s*7.82,p.y)}
@@ -219,6 +224,15 @@ function drawWorld(){
  for(let n=end-1;n>=start;n--){
    let p=segments[n-start],q=segments[n-start+1];
    if(q.y>=H+40)continue;
+   // Longitudinal marks thinner than a pixel blend into the asphalt.
+   if(p.d>112){
+    for(const a of [-1,1]){
+     strip(a<0?'#237ed355':'#ff247155',p,q,5*a,7.8*a);
+     strip('#e0d5ee',p,q,7.24*a,7.78*a);
+    }
+    if(n%3===0)strip('#e9eaf2be',p,q,-.065,.065);
+    continue;
+   }
    if(n%2===0)strip('#c4b9fe07',p,q,-8,8);
    strip('#ff67a607',p,q,-1.95,1.95);
    for(let a of [-1,1]){
@@ -278,14 +292,29 @@ function charge(p,x){
  polygon('#eaffff',[-.02,-.36,.21,-.36,.03,-.08,.24,-.08,-.17,.39,-.06,.08,-.25,.08]);c.restore()
 }
 
+const paintCache=new Map();
 function tint(hex,n){
+ const key=hex+n;
+ if(paintCache.has(key))return paintCache.get(key);
  const x=parseInt(hex.slice(1),16);
- return 'rgb('+[x>>16,x>>8&255,x&255].map(t=>Math.floor(clamp(n>0?t+(255-t)*n:t*(1+n),0,255))).join(',')+')'
+ const rgb='rgb('+[x>>16,x>>8&255,x&255].map(t=>Math.floor(clamp(n>0?t+(255-t)*n:t*(1+n),0,255))).join(',')+')';
+ paintCache.set(key,rgb);return rgb
 }
 // Local 3D axes are right, up and forward, with the origin at the rear axle's ground projection.
 function car(p,o,player=false,studio=false){
  const s=p.s,px=p.x+o.x*s,py=p.y;
  if(px+4*s<0||px-4*s>W||py<0||s<=0)return;
+ // Distant traffic only needs a silhouette, windows and rear lights.
+ if(!player&&!studio&&s<20){
+  const y=py-s*1.27;
+  oval('#060719a0',px,py,1.12*s,.22*s);
+  round(o.color,px-s,y+.31*s,2*s,.84*s,.14*s);
+  polygon(o.color,[px-.96*s,y+.41*s,px-.68*s,y,px+.68*s,y,px+.96*s,y+.41*s]);
+  box('#111023',px-.65*s,y+.06*s,1.3*s,.29*s);
+  box('#171426',px-.9*s,y+.48*s,1.8*s,.31*s);
+  for(const a of [-.86,.42])box('#ff365e',px+a*s,y+.51*s,.44*s,.2*s);
+  return;
+ }
  const type=o.type,exotic=type===1,hatch=type===2,stock=type===3,paint=o.color;
  const yaw=o.yaw||0,si=Math.sin(yaw),co=Math.cos(yaw),depth=studio?6.2:F/s,offset=studio?0:(px-cx)/s,
  cam=studio?2.7:high,roll=player?-.018*g.steer:0;
@@ -293,8 +322,19 @@ function car(p,o,player=false,studio=false){
    let l=co*x+si*z,d=depth/(depth+co*z-si*x);
    return [px+((offset+l)*d-offset)*s,py+((cam-y+roll*x)*d-cam)*s]
  };
- const face=(col,...vs)=>polygon(col,vs.flatMap(v=>P(...v)));
- const line=(col,w,...vs)=>stroke(col,w*s,...vs.flatMap(v=>P(...v)));
+ // Trace projected points directly, avoiding a flattened array for each detail.
+ function trace(vertices){
+  c.beginPath();
+  for(let k=0;k<vertices.length;k++){
+   const v=vertices[k],x=v[0],y=v[1],z=v[2]||0;
+   const d=depth/(depth+co*z-si*x);
+   const u=px+((offset+co*x+si*z)*d-offset)*s;
+   const h=py+((cam-y+roll*x)*d-cam)*s;
+   if(k)c.lineTo(u,h);else c.moveTo(u,h);
+  }
+ }
+ function face(col,...vs){trace(vs);c.closePath();c.fillStyle=col;c.fill()}
+ function line(col,w,...vs){trace(vs);c.strokeStyle=col;c.lineWidth=w*s;c.stroke()}
  const rect=(col,x,y,w,h,z=0)=>face(col,[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]);
  const dark='#080816',body=tint(paint,-.48),edge=tint(paint,.52),top=exotic?.93:hatch?1.14:1.02;
  const roof=exotic?1.16:hatch?1.52:stock?1.43:1.325,back=hatch?.32:exotic?1.85:1.42;
@@ -310,11 +350,6 @@ function car(p,o,player=false,studio=false){
     round('#090912',x-r*.55,y-r,r*1.1,2*r,r*.29);
     box('#222234',x-r*.43,y-r*.61,.12*r,1.42*r)
    }
- }
- if(s<11){
-  round(paint,px-s,py-s*1.26,s*2,s,Math.max(s*.21,.2));box(dark,px-.79*s,py-1.23*s,s*1.58,.45*s);
-  for(let a of [-.8,.4])box('#ff365e',px+a*s,py-.8*s,s*.4,s*.26);
-  return
  }
  const sideA=si*depth-offset>0?1:-1;
  // Quarter panels, front fenders and a raked glass canopy.

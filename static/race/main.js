@@ -150,7 +150,9 @@ function frame(t){
  let dt=clamp((t-prevTime)/1000,0,.125);prevTime=t;
  accum+=dt;
  while(accum>=1/120){simulate(1/120);accum-=1/120}
- drawGame();syncHud();radio.motor();
+ // The starting grid is static until the countdown ends.
+ if(phase!=='count')drawGame();
+ syncHud();radio.motor();
  if(phase==='count'||phase==='run')playID=requestAnimationFrame(frame);
 }
 function back(){

@@ -148,19 +148,23 @@ function simulate(dt){
  }
  if(g.z>=g.length||g.health<=0||(g.mode===1&&g.left<=0))finish();
 }
+function hudText(selector,value){
+ const node=$(selector),text=String(value);
+ if(node.textContent!==text)node.textContent=text;
+}
 function syncHud(){
  const sprint=!g.mode,timed=g.mode===1;
- $('#count').textContent=phase==='count'?Math.ceil(g.pre):g.t<.72?caps('start'):'';
- if(g.alert<=0)$('#alert').textContent='';
- $('#km').textContent=Math.round(g.speed*3.6);
- $('#pct').textContent=Math.ceil(g.nitro*100)+'%';
+ hudText('#count',phase==='count'?Math.ceil(g.pre):g.t<.72?caps('start'):'');
+ if(g.alert<=0)hudText('#alert','');
+ hudText('#km',Math.round(g.speed*3.6));
+ hudText('#pct',Math.ceil(g.nitro*100)+'%');
  $('#boostbar').style.setProperty('--fill',g.nitro*100+'%');
  $('#tach').style.setProperty('--fill',Math.min(1,g.speed*3.6/models[g.type].speed)*100+'%');
- $('#value').textContent=sprint?g.place+' / 6':timed?decimal(Math.max(g.left,0))+' '+tr('sec'):format(g.points);
+ hudText('#value',sprint?g.place+' / 6':timed?decimal(Math.max(g.left,0))+' '+tr('sec'):format(g.points));
  $('#value').style.color=timed&&g.left<6?'#ff524c':'';
- $('#stat').textContent=sprint?caps('position'):timed?caps('remaining'):'♥ '.repeat(g.health)+'♡ '.repeat(3-g.health);
- $('#elapsed').textContent=clock(g.t);
- $('#remaining').textContent=timed?tr('stage')+' '+g.next/1500+' / 4':sprint?dist(Math.max(0,g.length-g.z)):dist(g.z);
+ hudText('#stat',sprint?caps('position'):timed?caps('remaining'):'♥ '.repeat(g.health)+'♡ '.repeat(3-g.health));
+ hudText('#elapsed',clock(g.t));
+ hudText('#remaining',timed?tr('stage')+' '+g.next/1500+' / 4':sprint?dist(Math.max(0,g.length-g.z)):dist(g.z));
  $('#progress s').style.width=(timed?(g.z%1500)/15:sprint?g.z/48:(g.z%1000)/10)+'%';
  if(sprint)all('#progress b').forEach((m,i)=>m.style.left=clamp(g.cars[i].z/g.length)*100+'%')
 }

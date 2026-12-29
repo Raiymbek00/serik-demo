@@ -280,3 +280,6 @@ html[lang="kk"] .go>span,html[lang="kk"] #modal h2,html[lang="kk"] #alert,html[l
  [data-theme="light"] #radio{--y:var(--accent)}
  [data-theme="light"] #radio i{border-color:var(--rule);background:white}
 }
+
+/* Keep the moving track out of backdrop blur passes during play. */
+#hud:not([hidden]) .touch button,#hud:not([hidden]) ~ #topbtn .pane{backdrop-filter:none;background-color:#090c21cd}
