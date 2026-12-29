@@ -96,107 +96,126 @@ function face(mood){
   return `<svg aria-hidden="true" class="face ${mood}" viewBox="0 0 56 46" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">${shapes[mood]}</svg>`;
 }
 Object.assign(words,{
-  tour:['Таныстыру','Презентация','Tour'],
-  tourPlay:['Жалғастыру','Продолжить','Resume'],
-  tourPause:['Кідірту','Пауза','Pause'],
-  tourAgain:['Қайталау','Повторить','Replay'],
-  tourBack:['Артқа','Назад','Back'],
-  tourScene:['Көрсетілім','Демонстрация','Preview'],
-  tourIn:['Дем алыңыз','Вдох','Breathe in'],
-  tourOut:['Дем шығарыңыз','Выдох','Breathe out'],
-  tourTitles:[
-    ['Сәлем, мен SERIK!','Көңіл күйіңіз қалай?','Бірге тыныстайық','Су ішетін уақыт','Фотоны көрсетейік','Қайырлы түн!'],
-    ['Привет, я SERIK!','Как вы сегодня?','Подышим вместе','Пора выпить воды','Фото на стене','Спокойной ночи!'],
-    ['Hi, I’m SERIK!','How are you today?','Breathe with me','Time for water','A photo on the wall','Good night!']
-  ],
-  tourLines:[
-    ['Мен үйдегі көмекшіңізбін. Пультпен бағытымды өзгертіп, бірден тоқтата аласыз.',
-     '«Бірге» бөлімінде көңіл күйіңізді таңдаңыз. Мен де сізбен бірге қуанамын.',
-     'Жарық шеңбері кеңейгенде дем алыңыз, кішірейгенде дем шығарыңыз.',
-     'Өзіңізге ыңғайлы уақытты таңдаңыз. Қолданба ашық тұрғанда еске салғыш шығады.',
-     'Проекторға сүйікті суретіңізді таңдап, жарықтығын реттеңіз.',
-     'Студияда кешке арналған жарық пен көзімнің түсін таңдай аласыз.'],
-    ['Я домашний помощник. С пульта можно задать мне направление и в любой момент остановить.',
-     'Отметьте настроение в разделе «Вместе». Я тоже улыбнусь, если у вас хороший день.',
-     'Когда круг растёт, медленно вдохните. Когда сужается, плавно выдохните.',
-     'Выберите удобное время. Пока приложение открыто, напоминание появится на экране.',
-     'Выберите снимок для проектора и настройте яркость. Здесь показан пример с горным озером.',
-     'В студии можно подобрать мягкую подсветку и выражение глаз для тихого вечера.'],
-    ['I’m your home companion. Use the remote to guide me and stop me at any time.',
-     'Choose a mood in Together. When you’re having a good day, I’ll smile with you.',
-     'Breathe in slowly as the circle grows. Breathe out gently as it shrinks.',
-     'Choose a time that works for you. A reminder appears while the app is open.',
-     'Choose a photo for the projector and adjust the brightness. Here’s a preview with a mountain lake.',
-     'In Studio, choose soft lighting and an expression for a quiet evening.']
-  ]
+ tour:['Таныстыру','Презентация','Tour'],
+ tourPlay:['Жалғастыру','Продолжить','Resume'],tourPause:['Кідірту','Пауза','Pause'],
+ tourAgain:['Қайталау','Повторить','Replay'],tourBack:['Артқа','Назад','Back'],
+ tourSound:['Дыбыс','Звук','Sound'],tourEvening:['Серікпен бір кеш','Вечер с Сериком','An evening with Serik'],
+ tourFeel:[['Шаршадым','Жақсы өтті'],['Усталость','Хороший день'],['Tired','Good day']],
+ tourMom:['Анама қоңырау шалу','Позвонить маме','Call Mom'],
+ tourLines:[["Үйге қош келдіңіз! Менің атым — Серік.","Күніңіз қалай өтті?","Бір сәт тыныстайық.","Баяу дем алыңыз.","Енді дем шығарыңыз.","Сағат сегіз болды. Анаңызға қоңырау шалуды еске салуымды сұраған едіңіз.","Мына көл есіңізде ме?","Жарықты бәсеңдетейін. Қайырлы түн!"],["С возвращением! Я Серик.","Как прошёл день?","Давайте немного передохнём.","Вдох.","А теперь выдох.","Уже восемь. Вы просили напомнить, что пора позвонить маме.","Помните это озеро? Давайте покажу снимок на стене.","Приглушу свет. Спокойной ночи."],["Welcome home. I’m Serik.","How was your day?","Let’s take a moment.","Breathe in slowly.","And breathe out.","It’s eight o’clock. You asked me to remind you to call Mom.","Remember this lake? Let me put the picture up on the wall.","I’ll dim the lights. Good night."]]
 });
 function openTour(){
-  release();
-  const titles=t('tourTitles'),lines=t('tourLines'),step=10000,total=step*titles.length;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const control=(action,label,art)=>'<button type="button" data-tour="'+action+'" aria-label="'+t(label)+'" title="'+t(label)+'">'+icon(art)+'</button>';
-  modal.innerHTML=`<section class="serik-tour" aria-label="${t('tour')}">
-    <div class="tour-head"><b>SERIK · ${t('tourScene')}</b>${control('close','close','x')}</div>
-    <div class="tour-land" aria-hidden="true"><i></i>${device.model()}<strong></strong></div>
-    <div class="tour-caption" aria-live="polite" aria-atomic="true"><h2></h2><p></p></div>
-    <div class="tour-timeline">${titles.map(()=>'<i></i>').join('')}</div>
-    <div class="tour-foot"><time></time>${control('back','tourBack','chevron-right')}${control('toggle','tourPause','pause')}${control('next','next','chevron-right')}<span>1:00</span></div>
-  </section>`;
-  const view=$('.serik-tour',modal),bot=$('.bot',view),label=$('.tour-land strong',view);
-  const toggle=$('[data-tour=toggle]',view),bars=view.querySelectorAll('.tour-timeline i');
-  let ms=0,last=performance.now(),scene=-1,paused=false,frame;
-  const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
-  function paint(){
-    const i=Math.min(titles.length-1,Math.floor(ms/step)),f=(ms-i*step)/step;
-    if(scene!==i){
-      scene=i;view.dataset.scene=i;
-      $('h2',view).textContent=titles[i];$('p',view).textContent=lines[i];
-      $('[data-tour=back]',view).disabled=i===0;
-      $('[data-tour=next]',view).disabled=i===titles.length-1;
-      const iris=['#54f6eb','#ff94af','#62ffdf','#73cdff','#ffdc46','#ccacff'][i];
-      device.syncBot(bot,{...defaults,iris,custom:iris},['listening','joy','calm','wow','joy','sleep'][i],'classic');
-    }
-    const breath=(1-Math.cos(f*2*Math.PI))/2;
-    if(i===2)view.style.setProperty('--breath',reduced?1:0.68+breath*.32);
-    bot.style.translate=!reduced&&i===0?(11*Math.sin(Math.min(1,f/.72)*2*Math.PI))+'% 0':'0 0';
-    const cue=i===2?t(f<.5?'tourIn':'tourOut'):i===3?'09:00':i===0&&f>=.72?t('stop'):'';
-    if(label.textContent!==cue)label.textContent=cue;
-    const clock=stamp(Math.floor(ms/1000));
-    if($('time',view).textContent!==clock)$('time',view).textContent=clock;
-    bars.forEach((bar,j)=>bar.style.setProperty('--portion',j<i?1:j===i?f:0));
-    const state=ms===total?'tourAgain':paused?'tourPlay':'tourPause';
-    if(toggle.dataset.state!==state){
-      toggle.dataset.state=state;toggle.title=t(state);toggle.setAttribute('aria-label',t(state));
-      toggle.innerHTML=state==='tourAgain'?t(state):icon(paused?'play':'pause');
-    }
-    view.classList.toggle('paused',paused);
+ release();
+ const cuts=[0,5.7,11,23,30.5,39,45],cues=[0,5.7,11,13.8,18.5,23,30.5,39];
+ const lines=t('tourLines'),duration=45;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const control=(action,label,art)=>'<button type="button" data-tour="'+action+'" aria-label="'+t(label)+'" title="'+t(label)+'">'+icon(art)+'</button>';
+ modal.innerHTML=`<section class="serik-tour" aria-label="${t('tourEvening')}">
+  <div class="film-set" aria-hidden="true">
+   <div class="film-room"></div><div class="film-lake"></div><div class="film-beam"></div>
+   <div class="film-ring"></div>${device.model()}
+  </div>
+  <div class="tour-head"><b>${t('tourEvening')}</b>${control('sound','tourSound','volume-2')}${control('close','close','x')}</div>
+  <div class="film-copy"><div class="tour-caption" aria-live="polite"><h2></h2></div>
+   <div class="film-choice">${t('tourFeel').map((s,i)=>`<button type="button" aria-pressed="false" data-tour="feel${i}">${icon(i?'smile':'moon')}${s}</button>`).join('')}</div>
+   <div class="film-note">${icon('bell')} 20:00 · ${t('tourMom')}</div>
+  </div>
+  <div class="film-player">
+   <div class="tour-timeline">${cuts.slice(1).map(()=>'<i></i>').join('')}</div>
+   <div class="tour-foot"><time>0:00</time>${control('back','tourBack','chevron-right')}${control('toggle','tourPause','pause')}${control('next','next','chevron-right')}<span>0:45</span></div>
+  </div>
+ </section>`;
+ const view=$('.serik-tour',modal),bot=$('.bot',view),toggle=$('[data-tour=toggle]',view);
+ const bars=view.querySelectorAll('.tour-timeline i'),sound=$('[data-tour=sound]',view);
+ const speech=new Audio('/serik-demo/static/serik-'+lang+'.mp3');
+ let clock=0,start=0,frame,paused=false,scene=-1,cue=-1,feel=-1,spoken=true,enabled=true;
+ const ctx=window.AudioContext?new AudioContext():null;
+ function chord(i){
+  if(!ctx||!enabled||paused||ctx.state!=='running')return;
+  const now=ctx.currentTime;
+  [[220,330,415],[277,415,554],[185,277,370],[554,659],[220,329,494,659],[185,277,329]][i].forEach((hz,j)=>{
+   const oscillator=ctx.createOscillator(),amp=ctx.createGain(),at=now+j*.17;
+   oscillator.frequency.value=hz;oscillator.connect(amp);amp.connect(ctx.destination);
+   amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(.028,at+.08);
+   amp.gain.exponentialRampToValueAtTime(.0001,at+2.6);oscillator.start(at);oscillator.stop(at+2.7);
+  });
+ }
+ function face(mood,color){device.syncBot(bot,{...defaults,iris:color,custom:color},mood,'classic')}
+ function paint(){
+  const i=Math.min(5,cuts.filter(x=>x<=clock).length-1),j=cues.filter(x=>x<=clock).length-1;
+  const f=(clock-cuts[i])/(cuts[i+1]-cuts[i]);
+  if(scene!==i){
+   scene=i;view.dataset.scene=i;chord(i);
+   $('[data-tour=back]',view).disabled=!i;
+   $('[data-tour=next]',view).disabled=i===5;
+   if(i===1)feel=-1;
+   view.querySelectorAll('.film-choice button').forEach(b=>b.setAttribute('aria-pressed','false'));
+   face(['listening','wow','calm','joy','love','sleep'][i],['#77fff2','#ffcd82','#5cead6','#ffd499','#ff98b1','#bbabff'][i]);
   }
-  function tick(now){
-    if(!view.isConnected||!modal.open)return;
-    ms=Math.min(total,ms+Math.max(0,now-last));last=now;
-    if(ms===total)paused=true;
-    paint();
-    if(!paused)frame=requestAnimationFrame(tick);
+  if(cue!==j){cue=j;$('h2',view).textContent=lines[j]}
+  if(!reduced){
+   const a=Math.max(0,Math.min(1,(clock-13.8)/9.2));
+   view.style.setProperty('--pulse',.62+.38*Math.sin(a*Math.PI));
+   view.style.setProperty('--arrival',i===0?1-.52*Math.pow(1-f,3):1);
+   view.style.setProperty('--drift',1+f*.075);
+   view.style.setProperty('--dim',i===5?1-f*.8:1);
   }
-  function resume(){
-    cancelAnimationFrame(frame);last=performance.now();paint();
-    if(!paused)frame=requestAnimationFrame(tick);
+  const time='0:'+String(Math.floor(clock)).padStart(2,'0');
+  if($('time',view).textContent!==time)$('time',view).textContent=time;
+  bars.forEach((b,k)=>b.style.setProperty('--portion',k===i?f:k<i?1:0));
+  const state=clock===duration?'tourAgain':paused?'tourPlay':'tourPause';
+  if(toggle.dataset.state!==state){
+   toggle.dataset.state=state;toggle.title=t(state);toggle.setAttribute('aria-label',t(state));
+   toggle.innerHTML=state==='tourAgain'?t(state):icon(paused?'play':'pause');
   }
-  view.onclick=e=>{
-    const action=e.target.closest('[data-tour]')?.dataset.tour;
-    if(!action)return;
-    if(action==='close')return modal.close();
-    if(action==='toggle'){if(ms===total)ms=0;paused=!paused}
-    else ms=(scene+(action==='next'?1:-1))*step;
-    resume();
-  };
-  function visibility(){if(document.hidden){paused=true;resume()}}
-  document.addEventListener('visibilitychange',visibility);
-  modal.addEventListener('close',()=>{
-    cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);
-  },{once:true});
-  modal.showModal();resume();
+  view.classList.toggle('paused',paused);
+ }
+ speech.onerror=fallback;
+ function tick(){
+  if(!view.isConnected||!modal.open)return;
+  if(!paused)clock=Math.min(duration,spoken&&!speech.ended?speech.currentTime:(performance.now()-start)/1000);
+  if(speech.ended&&spoken)clock=duration;
+  if(clock>=duration){clock=duration;paused=true}
+  paint();if(!paused)frame=requestAnimationFrame(tick);
+ }
+ function fallback(){speech.pause();spoken=false;start=performance.now()-clock*1000}
+ function run(seek=false){
+  cancelAnimationFrame(frame);start=performance.now()-clock*1000;
+  if(seek&&spoken)speech.currentTime=clock;
+  if(paused){speech.pause();ctx?.suspend()}
+  else{
+   ctx?.resume();
+   if(spoken&&speech.paused)speech.play().catch(e=>{if(e.name!=='AbortError')fallback()});
+  }
+  paint();if(!paused)frame=requestAnimationFrame(tick);
+ }
+ function audioState(){
+  speech.muted=!enabled;sound.setAttribute('aria-pressed',String(enabled));
+  if(enabled&&!paused)ctx?.resume();else ctx?.suspend();
+ }
+ view.onclick=e=>{
+  const action=e.target.closest('[data-tour]')?.dataset.tour;
+  if(!action)return;
+  if(action==='close')return modal.close();
+  if(action==='sound'){enabled=!enabled;audioState();return}
+  if(action.startsWith('feel')){
+   feel=Number(action.at(-1));face(feel?'joy':'gentle',feel?'#ffb16c':'#91caff');
+   view.querySelectorAll('.film-choice button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===feel)));
+   chord(feel?1:2);return;
+  }
+  if(action==='toggle'){
+   const replay=clock>=duration;if(replay)clock=0;
+   paused=!paused;run(replay);
+  }else{clock=cuts[scene+(action==='next'?1:-1)];run(true)}
+ };
+ function visibility(){if(document.hidden){paused=true;run()}}
+ document.addEventListener('visibilitychange',visibility);
+ modal.addEventListener('close',()=>{
+  cancelAnimationFrame(frame);speech.pause();ctx?.close();document.removeEventListener('visibilitychange',visibility);
+ },{once:true});
+ modal.showModal();audioState();run();
 }
+
 
 
 function stageLighting(){return personalize.world()}
