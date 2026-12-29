@@ -101,6 +101,9 @@ Object.assign(words,{
  tourAgain:['Қайталау','Повторить','Replay'],tourBack:['Артқа','Назад','Back'],
  tourSound:['Дыбыс','Звук','Sound'],tourEvening:['Серікпен бір кеш','Вечер с Сериком','An evening with Serik'],
  tourFeel:[['Шаршадым','Жақсы өтті'],['Усталость','Хороший день'],['Tired','Good day']],
+ tourJam:[['Бірге ойнайық!','Енді сіздің кезегіңіз','Сіздің әуеніңіз'],['Сыграем вместе?','Теперь ваша очередь','Ваша мелодия'],['Play along?','Your turn','Your melody']],
+ tourViews:[['Көл','Таң','Ымырт'],['Озеро','Рассвет','Сумерки'],['Lake','Dawn','Dusk']],
+ tourNotes:[['До','Ми','Соль','Ля'],['До','Ми','Соль','Ля'],['C','E','G','A']],
  tourMom:['Анама қоңырау шалу','Позвонить маме','Call Mom'],
  tourLines:[["Үйге қош келдіңіз! Менің атым — Серік.","Күніңіз қалай өтті?","Бір сәт тыныстайық.","Баяу дем алыңыз.","Енді дем шығарыңыз.","Сағат сегіз болды. Анаңызға қоңырау шалуды еске салуымды сұраған едіңіз.","Мына көл есіңізде ме?","Жарықты бәсеңдетейін. Қайырлы түн!"],["С возвращением! Я Серик.","Как прошёл день?","Давайте немного передохнём.","Вдох.","А теперь выдох.","Уже восемь. Вы просили напомнить, что пора позвонить маме.","Помните это озеро? Давайте покажу снимок на стене.","Приглушу свет. Спокойной ночи."],["Welcome home. I’m Serik.","How was your day?","Let’s take a moment.","Breathe in slowly.","And breathe out.","It’s eight o’clock. You asked me to remind you to call Mom.","Remember this lake? Let me put the picture up on the wall.","I’ll dim the lights. Good night."]]
 });
@@ -118,6 +121,8 @@ function openTour(){
   <div class="tour-head"><b>${t('tourEvening')}</b>${control('sound','tourSound','volume-2')}${control('close','close','x')}</div>
   <div class="film-copy"><div class="tour-caption" aria-live="polite"><h2></h2></div>
    <div class="film-choice">${t('tourFeel').map((s,i)=>`<button type="button" aria-pressed="false" data-tour="feel${i}">${icon(i?'smile':'moon')}${s}</button>`).join('')}</div>
+   <div class="film-keys">${t('tourNotes').map((label,k)=>`<button type="button" data-tour="key${k}">${label}</button>`).join('')}</div>
+   <div class="film-views">${t('tourViews').map((label,k)=>`<button type="button" aria-pressed="${!k}" data-tour="view${k}">${label}</button>`).join('')}</div>
    <div class="film-note">${icon('bell')} 20:00 · ${t('tourMom')}</div>
   </div>
   <div class="film-player">
@@ -130,6 +135,45 @@ function openTour(){
  const speech=new Audio('/serik-demo/static/serik-'+lang+'.mp3');
  let clock=0,start=0,frame,paused=false,scene=-1,cue=-1,feel=-1,spoken=true,enabled=true;
  const ctx=window.AudioContext?new AudioContext():null;
+ const keys=[...view.querySelectorAll('.film-keys button')];
+ let beat=-1,recording=[],music=false;
+ const phrase=[0,1,2,3,2,1,0,2],palette=['#7be7ff','#ffb86e','#fc91cf','#b7adff'];
+ function playKey(k,manual=false){
+  const color=palette[k];
+  view.style.setProperty('--note-color',color);
+  if(scene===2)face(['joy','wow','love','listening'][k],color);
+  if(!reduced){
+   keys[k].animate([{background:color,scale:'1.1'},{scale:'1'}],{duration:420});
+   if(scene===2)bot.animate([{translate:'0 0'},{translate:'0 -6%'},{translate:'0 0'}],{duration:380});
+  }
+  if(manual){recording.push(k);if(recording.length>8)recording.shift()}
+  if(!ctx||!enabled||paused)return;
+  const at=ctx.currentTime,hz=[261.63,329.63,392,440][k];
+  for(const partial of [1,2,3]){
+   const tone=ctx.createOscillator(),vol=ctx.createGain();
+   tone.frequency.value=hz*partial*(scene===5?.5:1);
+   tone.connect(vol);vol.connect(ctx.destination);
+   vol.gain.setValueAtTime(.0001,at);
+   vol.gain.exponentialRampToValueAtTime((scene===5?.036:.09)/(partial*partial),at+.015);
+   vol.gain.exponentialRampToValueAtTime(.0001,at+1.6/partial);
+   tone.start(at);tone.stop(at+1.7);
+  }
+ }
+ function playAlong(){
+  const index=Math.floor((clock-cuts[scene])/.5);
+  if(index===beat||paused)return;
+  beat=index;
+  if(scene===5){
+   if(index<recording.length)playKey(recording[index]);
+   return;
+  }
+  if(index<8)playKey(phrase[index]);
+  if(index>=8&&index<16&&$('h2',view).textContent!==t('tourJam')[1])$('h2',view).textContent=t('tourJam')[1];
+  if(index>=16){
+   if(index===16&&recording.length)$('h2',view).textContent=t('tourJam')[2];
+   playKey(recording.length?recording[(index-16)%recording.length]:phrase[index-16]);
+  }
+ }
  function chord(i){
   if(!ctx||!enabled||paused||ctx.state!=='running')return;
   const now=ctx.currentTime;
@@ -142,17 +186,31 @@ function openTour(){
  }
  function face(mood,color){device.syncBot(bot,{...defaults,iris:color,custom:color},mood,'classic')}
  function paint(){
-  const i=Math.min(5,cuts.filter(x=>x<=clock).length-1),j=cues.filter(x=>x<=clock).length-1;
+  let i=0,j=0;
+  while(i<5&&clock>=cuts[i+1])i++;
+  while(j<cues.length-1&&clock>=cues[j+1])j++;
   const f=(clock-cuts[i])/(cuts[i+1]-cuts[i]);
   if(scene!==i){
-   scene=i;view.dataset.scene=i;chord(i);
+   scene=i;view.dataset.scene=i;beat=-1;
+   music=i===2&&feel===1;
+   view.classList.toggle('jamming',music);
+   speech.muted=!enabled||music;
+   if(!music)chord(i);
+   if(i===0){
+    recording=[];feel=-1;
+    view.dataset.picture='0';
+    view.querySelectorAll('.film-views button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===0)));
+   }
+   if(music){recording=[];$('h2',view).textContent=t('tourJam')[0]}
+   if(!reduced)$('.film-copy',view).animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:450});
    $('[data-tour=back]',view).disabled=!i;
    $('[data-tour=next]',view).disabled=i===5;
-   if(i===1)feel=-1;
+   if(i===1){feel=-1;recording=[]} if(i===4){view.dataset.picture='0';view.querySelectorAll('.film-views button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===0)))}
    view.querySelectorAll('.film-choice button').forEach(b=>b.setAttribute('aria-pressed','false'));
    face(['listening','wow','calm','joy','love','sleep'][i],['#77fff2','#ffcd82','#5cead6','#ffd499','#ff98b1','#bbabff'][i]);
   }
-  if(cue!==j){cue=j;$('h2',view).textContent=lines[j]}
+  if(cue!==j){cue=j;if(!music)$('h2',view).textContent=lines[j]}
+  if(music||scene===5&&recording.length)playAlong();
   if(!reduced){
    const a=Math.max(0,Math.min(1,(clock-13.8)/9.2));
    view.style.setProperty('--pulse',.62+.38*Math.sin(a*Math.PI));
@@ -184,13 +242,13 @@ function openTour(){
   if(seek&&spoken)speech.currentTime=clock;
   if(paused){speech.pause();ctx?.suspend()}
   else{
-   ctx?.resume();
+   if(enabled)ctx?.resume();
    if(spoken&&speech.paused)speech.play().catch(e=>{if(e.name!=='AbortError')fallback()});
   }
   paint();if(!paused)frame=requestAnimationFrame(tick);
  }
  function audioState(){
-  speech.muted=!enabled;sound.setAttribute('aria-pressed',String(enabled));
+  speech.muted=!enabled||music;sound.setAttribute('aria-pressed',String(enabled));
   if(enabled&&!paused)ctx?.resume();else ctx?.suspend();
  }
  view.onclick=e=>{
@@ -198,10 +256,19 @@ function openTour(){
   if(!action)return;
   if(action==='close')return modal.close();
   if(action==='sound'){enabled=!enabled;audioState();return}
+  if(action.startsWith('key')){playKey(Number(action.at(-1)),true);return}
+  if(action.startsWith('view')){
+   view.dataset.picture=action.at(-1); view.querySelector('h2').textContent=action==='view0'?lines[6]:t('tourViews')[Number(action.at(-1))];
+   view.querySelectorAll('.film-views button').forEach((b,k)=>b.setAttribute('aria-pressed',String(String(k)===view.dataset.picture)));
+   if(!reduced)$('.film-lake',view).animate([{opacity:.3},{opacity:1}],{duration:600});
+   chord(4);return;
+  }
   if(action.startsWith('feel')){
    feel=Number(action.at(-1));face(feel?'joy':'gentle',feel?'#ffb16c':'#91caff');
    view.querySelectorAll('.film-choice button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===feel)));
-   chord(feel?1:2);return;
+   chord(feel?1:2);
+   if(!reduced)bot.animate([{translate:'0 0'},{translate:feel?'0 -7%':'0 3%'},{translate:'0 0'}],{duration:510});
+   return;
   }
   if(action==='toggle'){
    const replay=clock>=duration;if(replay)clock=0;
@@ -215,6 +282,7 @@ function openTour(){
  },{once:true});
  modal.showModal();audioState();run();
 }
+
 
 
 
