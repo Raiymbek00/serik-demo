@@ -1,0 +1,91 @@
+/* SERIK's ambient light stays below the controls and ignores pointer input. */
+:root{
+  --wave-mint:#00b6a0;--wave-blue:#4babe6;--wave-lilac:#8b75e7;
+  --wash-mint:#6ee7cf60;--wash-blue:#95dff856;--wash-lilac:#c4b5fd67;
+  --wash-rose:#ffd4dd45;--wave-strength:.39;
+}
+:root[data-theme=dark]{
+  --wave-mint:#53ffe3;--wave-blue:#71c5ff;--wave-lilac:#bd94ff;
+  --wash-mint:#00776955;--wash-blue:#06597455;--wash-lilac:#54318c63;
+  --wash-rose:#603b8a38;--wave-strength:.32;
+}
+.ambient,.stage-light{pointer-events:none;overflow:hidden;inset:0;z-index:-1;user-select:none}
+.ambient{position:fixed;contain:strict}
+.ambient-wash{
+  position:absolute;inset:-9%;
+  background:
+    radial-gradient(ellipse 39% 55% at 12% 26%,var(--wash-mint),transparent),
+    radial-gradient(ellipse 44% 53% at 83% 12%,var(--wash-lilac),transparent),
+    radial-gradient(ellipse 36% 52% at 99% 78%,var(--wash-blue),transparent),
+    radial-gradient(ellipse 46% 50% at 32% 95%,var(--wash-rose),transparent);
+}
+.ribbon,.stage-light svg{position:absolute;width:123%;left:-11.5%;display:block}
+.ribbon{height:clamp(245px,47vh,590px);opacity:var(--wave-strength);stroke-width:1.05}
+.top-wave{top:7%}
+.low-wave{bottom:-6%;rotate:180deg;scale:1 1.12}
+.ambient i{
+  position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;
+  opacity:.45;color:var(--wave-mint);border-radius:50%;background:currentColor
+}
+.ambient i:nth-of-type(2n){color:var(--wave-lilac)}
+.ambient i:nth-of-type(3n+1),.ambient i:nth-of-type(4n){
+  clip-path:polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,37% 63%,0 50%,37% 36%)
+}
+.ambient i:nth-of-type(3n+2){background:none;border:1.5px solid}
+.stage-light{position:absolute}
+.stage-light svg{height:89%;top:14%;opacity:.68;stroke-width:1.65}
+.stage-light svg+svg{top:7%;rotate:180deg;opacity:.54}
+[data-theme=dark] .stage-light{opacity:.83}
+[data-do=ambient] .motion-indicator{
+  margin-left:auto;width:33px;height:19px;padding:3px;flex:none;background:#95a5b0;border-radius:16px
+}
+[data-do=ambient] .motion-indicator::before{
+  content:'';display:block;width:13px;height:13px;border-radius:50%;background:white;
+  transition:transform .25s cubic-bezier(.25,1.45,.5,1)
+}
+[data-do=ambient][aria-checked=true] .motion-indicator{background:var(--main)}
+[data-do=ambient][aria-checked=true] .motion-indicator::before{transform:translateX(14px)}
+@media(max-width:850px){
+  .top-wave{top:3%}
+  .ribbon{stroke-width:1.8}
+  .ambient i{scale:.8}
+  .ambient i:nth-of-type(3n){display:none}
+}
+@media(max-width:550px){
+  .top-wave{top:5%;height:190px}
+  .low-wave{bottom:6%;height:300px}
+  .ribbon{stroke-width:2}
+  .ambient-wash{opacity:.9}
+  .stage-light svg{stroke-width:2.25}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ambient-wash{animation:ambient-shift 13s ease-in-out infinite alternate}
+  .top-wave{animation:drift-silk 11s ease-in-out -4s infinite alternate}
+  .low-wave{animation:drift-silk 14s ease-in-out -10s infinite alternate-reverse}
+  .ambient i{animation:float-light 7.5s ease-in-out var(--delay) infinite}
+  .ambient i:nth-of-type(2n){animation-duration:10s;animation-direction:reverse}
+  .stage-light svg{animation:drift-silk 6.2s ease-in-out -3s infinite alternate}
+  .stage-light svg+svg{animation:drift-silk 8.1s ease-in-out -5s infinite alternate-reverse}
+  .still-background :is(.ambient-wash,.ribbon,.ambient i,.stage-light svg,.stage .star,.stage .orbit::before,.backdrop-art *),
+  .stage.freeze :is(.stage-light svg,.star),
+  body:has(dialog[open],#screen:not([hidden])) :is(.ambient *,.stage-light svg),
+  body.face-open :is(.ambient *,.stage-light svg){animation-play-state:paused}
+  @keyframes ambient-shift{
+    from{transform:translate3d(-4%,-3%,0) scale(1.06)}
+    to{transform:translate3d(5%,4%,0) scale(1.02)}
+  }
+  @keyframes drift-silk{
+    0%{transform:translate3d(-7%,4%,0) scaleY(.89)}
+    50%{transform:translate3d(1%,-4%,0) scaleY(1.06)}
+    100%{transform:translate3d(7%,3%,0) scaleY(.93)}
+  }
+  @keyframes float-light{
+    0%{opacity:0;transform:translate3d(-4px,24px,0) scale(.65)}
+    35%{opacity:.56;transform:translate3d(7px,3px,0) scale(1)}
+    65%{opacity:.38;transform:translate3d(3px,-9px,0) scale(.88) rotate(24deg)}
+    100%{opacity:0;transform:translate3d(-6px,-31px,0) scale(.45) rotate(45deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .dropdown button[data-do=ambient]{display:none}
+}

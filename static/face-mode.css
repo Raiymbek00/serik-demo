@@ -1,0 +1,176 @@
+body.face-open{overflow:hidden;overscroll-behavior:none}
+#faceMode{
+  --fc-iris:#45fff1;
+  --fc-rim:#28efe4;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  isolation:isolate;
+  overflow:hidden;
+  background:#010309;
+  color:white;
+  user-select:none;
+  touch-action:manipulation;
+  outline:none;
+}
+#faceMode:fullscreen{width:100%;height:100%;padding:0}
+#faceMode .fc-atmosphere{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 50% 133%,color-mix(in srgb,var(--fc-rim) 19%, transparent),transparent 60%),
+    radial-gradient(ellipse at 50% 42%,#101833 0%,#060b17 54%,transparent 82%);
+}
+#faceMode .fc-atmosphere:after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% -26%,#aec7ff14,transparent 53%);
+  clip-path:ellipse(67% 49% at 37% -19%);
+}
+#faceMode .fc-frame{
+  position:absolute;
+  left:50%;
+  top:49%;
+  width:min(91vw,151vh);
+  aspect-ratio:2;
+  transform:translate(-50%,-50%);
+}
+#faceMode .fc-motion,#faceMode .fc-breathe,#faceMode .fc-pair{
+  position:absolute;
+  inset:0;
+}
+#faceMode .fc-breathe{animation:fcBreathe 5.7s ease-in-out infinite}
+#faceMode .fc-pair:before,#faceMode .fc-pair:after{
+  content:'';
+  position:absolute;
+  top:-16%;
+  left:-1.5%;
+  width:55%;
+  aspect-ratio:1;
+  border-radius:50%;
+  opacity:.25;
+  background:radial-gradient(closest-side,var(--fc-iris),transparent);
+  mask-image:radial-gradient(closest-side,black,transparent);
+  animation:fcShine 3.7s ease-in-out infinite;
+}
+#faceMode .fc-pair:after{left:46.5%}
+#faceMode .fc-pair .eye{
+  overflow:visible;
+  top:9%;
+  left:11%;
+  width:30%;
+  height:60%;
+  animation:fcReveal .25s ease-out;
+  filter:drop-shadow(0 0 .8vmin color-mix(in srgb,currentColor 60%,transparent))
+         drop-shadow(0 0 2.3vmin color-mix(in srgb,currentColor 38%,transparent));
+}
+#faceMode .fc-pair .eye+.eye{left:59%}
+#faceMode .fc-pair .eye[class*="fx-"]{color:var(--glow,#45fff1)}
+#faceMode .fc-pair .eye.happy{color:#59fff4}
+#faceMode .fc-pair .eye.calm{animation:fcBlink 7.1s ease-out infinite}
+#faceMode .fc-smile{
+  position:absolute;
+  width:14%;
+  height:auto;
+  left:43%;
+  top:60%;
+  color:color-mix(in srgb,var(--fc-iris) 69%,white);
+  filter:drop-shadow(0 0 1.3vmin var(--fc-iris));
+  animation:fcGrin 5s ease-in-out infinite;
+}
+#faceMode .fc-blush{
+  position:absolute;
+  top:64%;
+  left:7.9%;
+  width:9%;
+  aspect-ratio:2;
+  transform:skewX(-33deg);
+  filter:drop-shadow(0 0 1.1vmin #ff458e) drop-shadow(0 0 2.8vmin #ff2e7588);
+  opacity:.88;
+}
+#faceMode .fc-blush+.fc-blush{left:83.1%}
+#faceMode .fc-blush:before,#faceMode .fc-blush:after{
+  content:'';
+  position:absolute;
+  width:22%;
+  height:100%;
+  top:0;
+  left:15%;
+  border-radius:10vmin;
+  background:#ff9ac8;
+}
+#faceMode .fc-blush:after{left:63%}
+#faceMode[data-expression="kitty"] .fc-blush{display:none}
+#faceMode:is([data-expression="nova"],[data-expression="pixel"]) .fc-blush{margin-top:2.8%}
+#faceMode[data-expression="sleep"] .fc-breathe{animation-duration:7s}
+#faceMode[data-expression="sleep"] .fc-blush{opacity:.5}
+
+#faceMode .fc-sparkles{position:absolute;inset:0;pointer-events:none}
+#faceMode .fc-sparkles i{
+  position:absolute;
+  aspect-ratio:1;
+  color:var(--fc-iris);
+  background:currentColor;
+  border-radius:50%;
+  box-shadow:0 0 1.8vmin currentColor;
+  opacity:.35;
+  animation:fcSpark 5.3s ease-in-out infinite;
+}
+#faceMode .fc-sparkles i:nth-child(3n+1){
+  clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+  transform:scale(1.6);
+}
+#faceMode .fc-sparkles i:nth-child(3n){color:var(--fc-rim)}
+#faceMode .fc-led{
+  position:absolute;
+  width:100%;
+  height:min(22vh,18vw);
+  left:0;
+  bottom:2.8%;
+  overflow:visible;
+}
+#faceMode .fc-bloom{filter:blur(3.7vmin);opacity:.38}
+#faceMode .fc-halo{filter:blur(1.15vmin);opacity:.76}
+#faceMode .fc-ray{
+  stroke-dasharray:8 116;
+  stroke-linecap:round;
+  filter:blur(.26vmin);
+  animation:fcSweep 6s ease-in-out infinite;
+}
+#faceMode .fc-close{
+  position:absolute;
+  top:max(16px,env(safe-area-inset-top));
+  right:max(16px,env(safe-area-inset-right));
+  padding:.75em 1.1em;
+  border-radius:2em;
+  min-height:44px;
+  border:1px solid #eef9ff30;
+  background:#232a39bf;
+  color:#f6faff;
+  font-size:14px;
+  transition:opacity .25s,background .2s;
+}
+#faceMode .fc-close .icon{width:1.25em;height:1.25em}
+#faceMode .fc-close:hover{background:#465674}
+#faceMode.fc-idle{cursor:none}
+#faceMode.fc-idle .fc-close:not(:focus-visible){opacity:0;pointer-events:none}
+@media (orientation:portrait){
+  #faceMode .fc-frame{width:97vw}
+  #faceMode .fc-pair .eye{width:34%;height:68%;top:5%;left:9%}
+  #faceMode .fc-pair .eye+.eye{left:57%}
+  #faceMode .fc-blush{top:70%}
+  #faceMode .fc-smile{top:68%}
+  #faceMode .fc-led{bottom:14%}
+}
+@keyframes fcBreathe{0%,100%{transform:translateY(1%)}50%{transform:translateY(-1%)}}
+@keyframes fcShine{0%,100%{opacity:.17}50%{opacity:.32}}
+@keyframes fcReveal{from{opacity:.3;transform:scaleY(.23)}}
+@keyframes fcBlink{0%,40%,44%,80%,84%,100%{transform:scaleY(1)}42%,82%{transform:scaleY(.08)}}
+@keyframes fcGrin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.08)}}
+@keyframes fcSpark{0%,100%{opacity:.07;translate:0 0}50%{opacity:.72;translate:0 -1.5vmin}}
+@keyframes fcSweep{0%,10%{stroke-dashoffset:9}88%,100%{stroke-dashoffset:-115}}
+@media(prefers-reduced-motion:reduce){
+  #faceMode *,#faceMode :before,#faceMode :after{animation:none!important;transition:none!important}
+  #faceMode .fc-ray{opacity:0}
+}

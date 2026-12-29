@@ -1,0 +1,108 @@
+.sg-menu{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 28px;
+}
+.sg-launch{
+  background:var(--surface,#fff);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;align-items:stretch;flex-direction:column;gap:0;box-shadow:0 3px 12px #15293805;
+}
+.sg-launch>svg{display:block;width:100%;height:auto;aspect-ratio:240/112}
+.sg-launch>span{display:grid;text-align:left;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:14px 16px}
+.sg-launch b{font-size:17px;letter-spacing:-.4px;font-weight:800}
+.sg-launch small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-launch .icon{grid-area:1/2/3/3;width:33px;height:33px;padding:8px;background:var(--mint);color:var(--accent);border-radius:50%;transition:transform .25s}
+.sg-launch:hover{transform:translateY(-3px);box-shadow:0 7px 18px #15293810}
+.sg-launch:hover .icon{transform:scale(1.07)}
+.sg-float{animation:sg-float 2.9s ease-in-out infinite alternate}
+.sg-launch:nth-child(2n) .sg-float{animation-delay:-1.2s}
+@keyframes sg-float{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+body:has(.sg-dialog[open]){overflow:hidden}
+dialog.sg-dialog{
+  width:min(94vw,560px,max(310px,100dvh - 222px));max-height:96dvh;max-width:none;padding:18px;
+  color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line);border-radius:24px;
+  margin:auto;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;
+}
+dialog.sg-dialog:is(.sg-jump,.sg-sand){width:min(96vw,880px,max(320px,174dvh - 423px))}
+dialog.sg-dialog.sg-checkers{width:min(94vw,572px,max(310px,100dvh - 175px))}
+.sg-heading,.sg-stats,.sg-brush,.sg-brush label,.sg-controls,.sg-reward,.sg-materials{display:flex;align-items:center;gap:8px}
+.sg-heading h2{margin-right:auto;font-size:20px;letter-spacing:-.5px;font-weight:800}
+.sg-heading button,.sg-brush button,.sg-control,.sg-materials button{
+  border:1px solid var(--line);background:var(--panel,#f4f8fa);border-radius:12px;min-height:38px;min-width:38px;
+}
+.sg-heading button:hover,.sg-control:active,.sg-brush button:hover,.sg-materials button[aria-pressed=true]{
+  background:var(--mint);color:var(--accent);border-color:var(--main);
+}
+.sg-heading button:disabled{cursor:default}
+.sg-stats{justify-content:space-between;min-height:40px;font-size:14px;color:var(--muted)}
+.sg-stats strong{color:var(--accent)}
+.sg-stats span{text-align:right}
+.sg-field{position:relative;overflow:hidden;border-radius:14px;background:#101c2e}
+.sg-field canvas{display:block;width:100%;height:auto;touch-action:none;-webkit-touch-callout:none}
+.sg-sand canvas{cursor:crosshair}
+.sg-checkers canvas{cursor:pointer}
+.sg-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:#081427a6;backdrop-filter:blur(3px)}
+.sg-message b{color:white;font-weight:800;letter-spacing:-.5px;font-size:clamp(21px,4vw,32px)}
+.sg-message button{min-width:132px}
+.sg-controls:not(:empty){margin-top:12px}
+.sg-control{min-height:52px;flex:1;touch-action:none;-webkit-touch-callout:none}
+.sg-control .icon{width:24px;height:24px}
+.sg-control[data-sg=leap]{flex:1.8;gap:5px;background:var(--accent);color:var(--surface,#fff)}
+.sg-help{margin-top:11px;text-align:center;font-size:13px;color:var(--muted)}
+.sg-reward{justify-content:center;color:var(--accent);font-weight:800;font-size:13px;margin-top:8px}
+.sg-sand .sg-controls{display:block}
+.sg-materials{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.sg-materials button{padding:6px 0;font-size:12px;min-width:0;flex-wrap:wrap;gap:5px}
+.sg-materials i{background:var(--paint);width:13px;height:13px;border-radius:50%;border:1px solid #92a3b16b}
+.sg-brush{margin-top:10px;gap:14px;font-size:13px}
+.sg-brush label{flex:1;min-width:0}
+.sg-brush input[type=range]{flex:1;min-width:0;touch-action:none}
+.sg-brush button{padding:0 10px}
+.sg-brush .icon{width:17px}
+@media(max-width:880px){
+  .sg-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:650px){
+  .sg-menu{gap:10px;margin-top:12px}
+  .sg-launch{border-radius:16px}
+  .sg-launch>span{padding:10px;gap:1px 4px}
+  .sg-launch b{font-size:14px}
+  .sg-launch .icon{width:26px;height:26px;padding:6px}
+  .sg-launch small{font-size:11px;white-space:normal}
+  .sg-launch>span{flex:1}
+  dialog.sg-dialog{padding:12px;border-radius:18px}
+  .sg-heading h2{font-size:17px}
+  .sg-heading{gap:5px}
+  .sg-stats{min-height:36px;font-size:12px}
+  .sg-control{font-size:13px}
+  .sg-help{font-size:12px}
+  .sg-materials{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sg-materials button{font-size:11px;padding:5px 0}
+  .sg-brush{font-size:12px;gap:8px}
+}
+@media(max-width:375px){
+  .sg-launch .icon{display:none}
+  .sg-launch>span{display:block}
+  .sg-launch small{margin-top:2px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  dialog.sg-dialog[open]{
+    display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:auto auto 1fr auto;
+    gap:5px 10px;align-content:center;max-width:98vw;padding:8px;border-radius:15px;width:calc(94dvh + 194px);
+  }
+  dialog.sg-dialog.sg-checkers{width:calc(94dvh + 194px)}
+  dialog.sg-dialog:is(.sg-jump,.sg-sand){width:calc(163dvh + 184px)}
+  .sg-field{grid-area:1/1/5/2;align-self:center}
+  .sg-heading{flex-wrap:wrap;gap:4px}
+  .sg-heading h2{flex-basis:100%;font-size:15px}
+  .sg-stats{font-size:11px;flex-wrap:wrap;gap:4px}
+  .sg-controls:not(:empty){margin-top:0;flex-wrap:wrap;gap:4px}
+  .sg-control{min-height:46px}
+  .sg-jump .sg-control:last-child{flex-basis:100%}
+  .sg-materials{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .sg-materials button{font-size:10px;min-height:32px;gap:2px;padding:2px}
+  .sg-materials i{width:9px;height:9px}
+  .sg-brush{font-size:10px;margin-top:4px;gap:4px}
+  .sg-brush button{min-height:34px;padding:0 4px}
+  .sg-brush .icon,.sg-help{display:none}
+  .sg-reward{font-size:11px;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.sg-float{animation:none}.sg-launch:hover{transform:none}}

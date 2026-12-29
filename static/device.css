@@ -1,0 +1,114 @@
+/* SERIK • daylight remote */
+:root{--paper:#f6f5f1;--ink:#242522;--muted:#6b6b65;--main:#ed5422;--accent:#b43b12;--mint:#fff0e6;--line:#e6e5df;--surface:#fff;--panel:#f4f3ef;--radius:20px;--gap:20px;--pad:24px;--rail:clamp(212px,17vw,252px);--hot:#ef5625;--focus:#e46624;background:var(--paper);color:var(--ink);font-weight:550}
+:root[data-theme=dark]{--paper:#131412;--ink:#f7f6f0;--muted:#b1b1a8;--main:#f56836;--accent:#ff9965;--mint:#482a1d;--line:#373833;--surface:#20211f;--panel:#2a2b28;--elevated:#373733;--soft-ink:#e4e2da;--focus:#ff9965;background:var(--paper)}
+body{background:none}
+body .ambient{z-index:-1}
+.ambient :is(.ribbon,i),.stage .star,.stage .glow,.stage-light,.stage .orbit:before,.stage .orbit:after,.stage .orbit span{display:none}
+.ambient .ambient-wash{background:radial-gradient(ellipse 45% 70% at 89% 25%,#eca15415,transparent),radial-gradient(ellipse 40% 60% at 20% 80%,#d8be9124,transparent);animation:day-shift 26s ease-in-out infinite alternate}
+@keyframes day-shift{to{transform:translate(-24%,12%) scale(1.25)}}
+body :is(.card,dialog,.dropdown){border-color:var(--line);background:var(--surface);box-shadow:none}
+body .card{box-shadow:0 2px 3px #2d1e0603}
+body dialog,body .dropdown{box-shadow:0 20px 66px #2315041f}
+body dialog::backdrop{background:#18191060;backdrop-filter:blur(4px)}
+h1{font-weight:785;letter-spacing:-.04em;font-size:clamp(28px,2.35vw,36px)}
+h2,.moods h2{font-size:19px;letter-spacing:-.035em;font-weight:760}
+h2 .symbol,body .card .symbol{width:auto;height:auto;background:none;color:var(--ink);border-radius:0}
+h2 .symbol .icon{width:22px;height:22px}
+.icon{stroke-width:1.8}
+body :is(.soft,.demo,.square,.theme-toggle),body .quick button{color:var(--ink);background:var(--panel);border:0;border-radius:11px}
+body .primary,body [data-do=getQr].primary,body .primary:hover{color:var(--surface);background:var(--ink);border-radius:11px}
+body .primary:hover{opacity:.88}
+body .soft:hover,body .square:hover,body .demo:hover{background:var(--mint);color:var(--accent)}
+body form input{background:var(--panel);border-color:var(--line);color:var(--ink)}
+body input[type=range]{background:linear-gradient(90deg,var(--ink) var(--progress),var(--line) var(--progress)) center/100% 5px no-repeat;height:26px}
+body input[type=range]::-webkit-slider-thumb{background:var(--ink);border:3px solid var(--surface);width:19px;height:19px;box-shadow:0 0 0 1px var(--line),0 2px 4px #0002}
+body input[type=range]::-moz-range-thumb{background:var(--ink);border-color:var(--surface)}
+body .switch{background:#cdccc6}
+body .switch[aria-checked=true]{background:var(--hot)}
+body .switch[aria-checked=true]::before{background:#fff}
+body .item+.item{border-color:var(--line)}
+body .slider .icon,body time,body .power{color:var(--muted)}
+body output{color:var(--ink);font-variant-numeric:tabular-nums}
+body .type{color:var(--muted);background:var(--panel);border-radius:50%}
+body .avatar{background:var(--mint);color:var(--accent);font-weight:765}
+body .dropdown button{font-weight:620}
+body .dropdown button .icon{color:var(--muted)}
+body header,body nav{background:var(--surface)}
+.brand{letter-spacing:-.045em;gap:10px;font-size:23px}
+.brand img{width:40px}
+body .theme-toggle{background:none;box-shadow:none;display:flex;align-items:center;justify-content:center;height:38px;width:38px;border:1px solid var(--line);border-radius:50%}
+body .theme-toggle:before,.theme-toggle[aria-checked=true] .icon:last-child,.theme-toggle[aria-checked=false] .icon:first-child{display:none}
+body .theme-toggle .icon{color:var(--ink)!important;width:19px;height:19px;fill:none}
+body .tools .trigger{font-weight:660}
+body .heading{gap:12px;margin-bottom:22px}
+body .heading .demo{font-size:13px;padding:9px 13px}
+body .heading-actions .demo:not(.phone){background:none;color:var(--muted);border:0;font-weight:560}
+body .heading .phone{display:flex;color:var(--ink);background:var(--surface);border:1px solid var(--line);min-height:42px;padding-inline:16px}
+body .heading .phone:hover{border-color:var(--ink)}
+.rail-extra,.sfav-compact{display:none}
+@media(min-width:851px){
+ body:has(header nav){padding-left:var(--rail)}
+ body header:has(nav){position:fixed;inset:0 auto 0 0;width:var(--rail);border:0;border-right:1px solid var(--line);background:var(--surface)}
+ header:has(nav) .bar.wrap{width:100%;height:100%;display:flex;flex-direction:column;gap:0;padding:0 15px;align-items:stretch}
+ header:has(nav) .brand{flex:none;height:102px;padding:0 14px;align-self:flex-start}
+ .rail-scroll{flex:1;overflow:auto;scrollbar-width:thin}
+ header .bar nav{min-height:0;height:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+ header .bar nav a,.sfav-entry{display:flex;justify-content:flex-start;gap:13px;align-items:center;height:44px;border-radius:12px;padding:0 14px;font-size:14px;font-weight:645;letter-spacing:-.02em;color:var(--muted)}
+ header .bar nav a .icon,.sfav-entry .icon{display:block;width:20px;height:20px}
+ body header nav a[aria-current]:after{display:none}
+ header .bar nav a:hover,.sfav-entry:hover{background:var(--panel);color:var(--ink)}
+ header .bar nav a[aria-current]{background:var(--ink);color:var(--surface);font-weight:700}
+ .rail-scroll .serik-favs{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+ .sfav-caption{padding-left:14px}
+ .tools:has(.account){display:grid;grid-template-columns:1fr auto;gap:12px 5px!important;flex:none;border-top:1px solid var(--line);padding:16px 6px 24px;margin-top:6px}
+ .tools:has(.account) .theme-toggle{grid-area:1/2}
+ .tools:has(.account)>.menu:not(.account){grid-area:1/1}
+ .tools:has(.account)>.menu:not(.account) .trigger{width:auto;font-size:13px;gap:7px;min-height:37px;padding-left:7px}
+ .tools:has(.account) .trigger .icon{display:block;width:18px}
+ .tools:has(.account) .trigger .icon:last-child{width:15px;margin-left:auto}
+ body .account{grid-column:1/-1;border:0;padding:0}
+ body .bar .profile{display:block;max-width:103px;font-size:14px}
+ .account .trigger{width:100%;justify-content:start;gap:10px}
+ header:has(nav) .dropdown{bottom:calc(100% + 8px);top:auto;left:0;right:auto;max-height:75vh;overflow:auto;min-width:188px}
+ body main.wrap{width:min(1240px,93%);padding:31px 0 48px}
+ .grid.home{grid-template-columns:minmax(0,1.65fr) minmax(344px,1fr)}
+}
+@media(min-width:851px) and (max-width:1140px){
+ :root{--rail:187px;--pad:17px;--gap:14px}
+ header:has(nav) .bar.wrap{padding-inline:9px}
+ header .bar nav a,.sfav-entry{font-size:13px;gap:9px;padding-inline:10px}
+ header .bar .brand{font-size:21px}
+ .grid.home{grid-template-columns:minmax(0,1.38fr) minmax(290px,1fr)}
+ body main.wrap{width:95%}
+ body .tools .account .profile{max-width:88px}
+}
+@media(min-width:851px) and (max-height:780px){
+ header:has(nav) .brand{height:78px}
+ header .bar nav a,.sfav-entry{height:40px}
+ .rail-scroll .serik-favs{margin-top:14px;padding-top:10px}
+ .tools:has(.account){padding:10px 3px 14px}
+ body main.wrap{padding-top:20px}
+ body main .heading{margin-bottom:16px}
+}
+/* A single, editable shortcut list. */
+.sfav-caption,.sfav-intro,.sfav-footer,.sfav-option{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sfav-caption strong{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:720}
+.sfav-edit{width:36px;height:34px;color:var(--muted)}
+.sfav-edit .icon{width:16px}
+.sfav-items{display:flex;flex-direction:column;gap:2px}
+.sfav-entry span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfav-empty{padding:10px;font-size:13px;color:var(--accent)}
+.sfav-intro{font-size:14px;color:var(--muted);padding:14px 0}
+.sfav-scroll{max-height:48dvh;overflow:auto}
+.sfav-scroll h3{text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:var(--muted);margin:16px 4px 6px}
+.sfav-option{width:100%;padding:12px 8px;border-radius:9px;font-size:14px;text-align:left}
+.sfav-option:hover{background:var(--panel)}
+.sfav-option span{flex:1;overflow-wrap:anywhere}
+.sfav-option i{display:grid;place-items:center;border:1px solid var(--line);width:22px;height:22px;border-radius:6px}
+.sfav-option i .icon{visibility:hidden;width:16px}
+.sfav-option[aria-pressed=true] i{background:var(--hot);color:white;border:0}
+.sfav-option[aria-pressed=true] i .icon{visibility:visible}
+.sfav-option:disabled{cursor:default;opacity:.46}
+.sfav-footer{justify-content:flex-end;margin-top:17px;border-top:1px solid var(--line);padding-top:16px}
+.sfav-reset{margin-right:auto;color:var(--muted);font-size:13px}
+

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="kk"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f6f8ff" data-light="#f6f8ff" data-dark="#080917">
+<script src="/serik-demo/static/theme.js"></script>
+<script defer src="/serik-demo/static/press.js"></script>
+<title>NITRO RUSH · SERIK</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23080919' width='32' height='32' rx='6'/%3E%3Cpath fill='%23ffe021' d='M3 25L8 7H14L19 17L22 7H29L24 25H18L13 15L10 25Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/serik-demo/static/race/style.css">
+<link rel="stylesheet" href="/serik-demo/static/press.css"></head>
+<body data-user="1" data-csrf="" data-wallet='{"balance": 500, "best": [0, 0, 0], "earned": 0, "missions": [{"claimed": false, "goal": 1, "id": "race", "progress": 0, "reward": 15}, {"claimed": false, "goal": 5000, "id": "distance", "progress": 0, "reward": 25}, {"claimed": false, "goal": 2, "id": "variety", "progress": 0, "reward": 40}], "owned": [], "plays": 0, "prices": {"aurora": 140, "bolt": 60, "bounce": 35, "crystal": 220, "equalizer": 180, "fire": 110, "flower": 150, "glide": 120, "kitty": 45, "mint": 30, "music": 80, "nova": 135, "ocean": 80, "orbit": 160, "pixel": 70, "rainbow": 200, "rocket": 210, "sakura": 100, "samba": 90, "spiral": 95, "star": 25, "sunset": 55, "wink": 40, "zigzag": 65}, "scenes": []}'>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v2q0 5 4 5m10-7h4v2q0 5-4 5m-5 3v5m-5 1h10"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M3 22V3q4-2 9 0t9 0v11q-4 2-9 0t-9 0"/><path stroke="none" fill="currentColor" d="M3 3q2-1 4.5-.8v3.7Q5 5.7 3 6.7Zm4.5 2.9 4.5.8v3.7l-4.5-.8ZM3 10.4q2-1 4.5-.8v3.7Q5 13 3 14Zm9-7.4 4.5.9v3.7L12 6.7Zm4.5 4.6L21 6.7v3.7l-4.5.9Zm-4.5 2.8 4.5.9V15l-4.5-1Z"/></symbol>
+<symbol id="i-garage" viewBox="0 0 24 24"><path d="m2 11 3-6h14l3 6v7H2ZM3 11h18M5 14.5h3m8 0h3M4 18v2m16-2v2M2 9h2m16 0h2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 10 .4 6-5 1l-2-2H9l-2 2q-5 5-5-1Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 4V2m6 6 2-2m-8 8 3-4"/></symbol>
+<symbol id="i-inf" viewBox="0 0 24 24"><path d="M12 12c-3-3-4-5-6-5a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-2-6-5Z"/></symbol>
+<symbol id="i-boost" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 1h9l-6 8h7L7 24l3-10H3Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.5" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8m-18-1v11h6v-6h4v6h6V10"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 1 6m-1-6V4m0 7h7"/></symbol>
+<symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 5q-5 7 0 14M20 5q5 7 0 14M12 9v4m0 2h.01"/></symbol>
+</defs></svg>
+<img id="sky" hidden src="/serik-demo/static/race/sky.png">
+<canvas id="scene"></canvas>
+<section id="cover">
+ <div class="art"></div><div id="dust"></div>
+ <div class="headrow">
+  <a class="pane exit" href="/serik-demo/#arcade" data-label="exit"><i data-i="l"></i> SERIK</a>
+  <a class="wallet" href="/serik-demo/#arcade" data-label="shop"><img src="/serik-demo/static/coin.svg" alt=""><b id="balance"></b></a>
+  <div class="record"><i data-i="cup"></i><div><small data-tr="best"></small><strong id="best">0</strong></div></div>
+ </div><div class="lobby">
+  <svg class="logo" role="img" aria-label="Nitro Rush" viewBox="-6 -5 518 210" fill-rule="evenodd">
+  <defs><linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#d2d6e7"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff145"/><stop offset=".85" stop-color="#ffda14"/><stop offset="1" stop-color="#ffbd0e"/></linearGradient></defs>
+  <g transform="translate(53,2) skewX(-15)">
+   <path fill="url(#white)" d="M0 0H32L66 50V0H96V93H65L30 42V93H0ZM104 0H137V93H104ZM144 0H235V25H206V93H173V25H144ZM242 0H327L340 13V51L325 63L346 93H309L291 65H274V93H242ZM274 23V43H305L309 39V27L305 23ZM367 0H440L454 14V78L438 93H365L351 79V15ZM386 24L383 27V66L386 69H419L422 66V27L419 24Z"/>
+   <g transform="translate(0 100)" fill="url(#gold)">
+    <path d="M0 0H85L98 13V51L83 63L104 93H67L49 65H32V93H0ZM32 23V43H63L67 39V27L63 23Z M106 0H138V65L142 69H168L172 65V0H204V79L189 93H121L106 79ZM227 0H307V23H246L243 26V33L247 36H294L307 49V79L292 93H211V70H272L275 67V61L272 58H225L211 45V15ZM316 0H348V34H380V0H412V93H380V59H348V93H316Z"/>
+    <path d="M420 0h16v93h-16ZM443 0h9v93h-9Z"/>
+   </g>
+  </g></svg>
+  <div class="options">
+  <div class="modes pane">
+   <button data-act="prev" data-label="prev"><i data-i="l"></i></button>
+   <button data-act="next" class="mode" data-label="chooseMode"><i id="modeIcon"></i><span><b id="mode"></b><small id="modeText"></small></span></button>
+   <button data-act="next" data-label="next"><i data-i="r"></i></button>
+  </div>
+  <button class="go" data-act="start"><span><i data-i="play"></i><span data-tr="play"></span></span><em></em></button>
+  <div class="lower"><button class="pane" data-act="garage"><i data-i="garage"></i><span data-tr="garage"></span></button><button class="pane" data-act="help"><i data-i="help"></i><span data-tr="help"></span></button></div>
+  <div class="conversion" data-tr="conversion"></div>
+  </div>
+ </div>
+ <button id="radio" data-act="music" data-label="music"><span class="bars"><u></u><u></u><u></u><u></u><u></u></span><span>NIGHTWAVE <b>FM</b></span><i id="playI"></i></button>
+</section>
+<section id="hud" hidden>
+ <div id="topStats"><strong id="value"></strong><small id="stat"></small></div>
+ <div id="route"><div><span id="elapsed"></span><span id="remaining"></span></div><div id="progress"><s></s></div></div>
+ <div class="speed"><div><b id="km">0</b> <span data-tr="kph"></span></div><div id="tach"></div></div>
+ <div id="energy"><div><i data-i="boost"></i><span data-tr="nitro"></span> <b id="pct"></b></div><div id="boostbar"></div></div>
+ <div id="alert"></div><div id="count"></div>
+ <div class="touch"><button data-k="left" data-label="left"><i data-i="l"></i></button><button data-k="right" data-label="right"><i data-i="r"></i></button><button data-k="brake" data-label="brake"><i data-i="brake"></i></button><button data-k="nitro" data-label="nitro"><i data-i="boost"></i></button></div>
+</section>
+<div id="topbtn"><button class="pane" data-act="sound" data-label="sfx"><i id="soundI"></i></button><button class="pane" data-act="full" data-label="full" id="fullscreen"><i data-i="full"></i></button><button hidden class="pane" data-act="pause" data-label="pause" id="pause"><i data-i="pause"></i></button></div>
+<div id="overlay" hidden><section id="modal" role="dialog" aria-modal="true"></section></div>
+<script src="/serik-demo/static/race/locale.js"></script>
+<script src="/serik-demo/static/race/base.js"></script>
+<script src="/serik-demo/static/race/audio.js"></script>
+<script src="/serik-demo/static/race/view.js"></script>
+<script src="/serik-demo/static/race/sim.js"></script>
+<script src="/serik-demo/static/race/main.js"></script>
+</body>
+</html>

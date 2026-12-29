@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nitro Rush" viewBox="-6 -5 518 210" fill-rule="evenodd">
+  <defs><linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#d2d6e7"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff145"/><stop offset=".85" stop-color="#ffda14"/><stop offset="1" stop-color="#ffbd0e"/></linearGradient></defs>
+  <g transform="translate(53,2) skewX(-15)">
+   <path fill="url(#white)" d="M0 0H32L66 50V0H96V93H65L30 42V93H0ZM104 0H137V93H104ZM144 0H235V25H206V93H173V25H144ZM242 0H327L340 13V51L325 63L346 93H309L291 65H274V93H242ZM274 23V43H305L309 39V27L305 23ZM367 0H440L454 14V78L438 93H365L351 79V15ZM386 24L383 27V66L386 69H419L422 66V27L419 24Z"/>
+   <g transform="translate(0 100)" fill="url(#gold)">
+    <path d="M0 0H85L98 13V51L83 63L104 93H67L49 65H32V93H0ZM32 23V43H63L67 39V27L63 23Z M106 0H138V65L142 69H168L172 65V0H204V79L189 93H121L106 79ZM227 0H307V23H246L243 26V33L247 36H294L307 49V79L292 93H211V70H272L275 67V61L272 58H225L211 45V15ZM316 0H348V34H380V0H412V93H380V59H348V93H316Z"/>
+    <path d="M420 0h16v93h-16ZM443 0h9v93h-9Z"/>
+   </g>
+  </g></svg>

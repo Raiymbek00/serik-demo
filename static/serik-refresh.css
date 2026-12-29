@@ -1,0 +1,748 @@
+/* SERIK shared surfaces. The accent comes from the user's appearance settings. */
+:root, :root[data-theme=light] {
+  --paper: #f6f7fa;
+  --ink: #152032;
+  --muted: #566274;
+  --main: color-mix(in srgb,var(--deep) 35%,var(--ink));
+  --accent: color-mix(in srgb,var(--deep) 60%,var(--ink));
+  --mint: color-mix(in srgb, var(--tone) 10%, white);
+  --line: #dadfe7;
+  --surface: #fff;
+  --panel: #eef1f6;
+  --elevated: #e3e8f0;
+  --rail-bg: #fdfdfe;
+  --hot: var(--tone);
+  --brand-blue: #2762df;
+  --focus: #1661c1;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --unit: 4px;
+  --s1: var(--unit);
+  --s2: calc(var(--unit)*2);
+  --s3: calc(var(--unit)*3);
+  --s4: calc(var(--unit)*4);
+  --s5: calc(var(--unit)*5);
+  --s6: calc(var(--unit)*6);
+  --nav-tap: 44px;
+  --tap: var(--nav-tap);
+  --key-radius: 13px;
+  --nav-label: 13px;
+  --nav-icon: 21px;
+  --nav-inset: 6px;
+  --nav-curve: 11px;
+  --nav-lighten: 0%;
+  --nav-wash: 9%;
+  --nav-selected: 16%;
+  --bottom-clearance: calc(84px + env(safe-area-inset-bottom));
+  --radius: 15px;
+  --gap: 16px;
+  --pad: 21px;
+  color-scheme: light;
+}
+:root[data-theme=dark] {
+  --paper: #11161f;
+  --ink: #f2f5fa;
+  --muted: #aebbd0;
+  --main: color-mix(in srgb,var(--bright) 56%,var(--ink));
+  --accent: color-mix(in srgb,var(--bright) 63%,var(--ink));
+  --mint: color-mix(in srgb, var(--bright) 14%, var(--surface));
+  --line: #343e4d;
+  --surface: #1a202b;
+  --panel: #262f3e;
+  --elevated: #333f50;
+  --rail-bg: #161c26;
+  --nav-lighten: 52%;
+  --nav-wash: 11%;
+  --nav-selected: 19%;
+  --hot: var(--bright);
+  --focus: #8cdfff;
+  color-scheme: dark;
+}
+:root { background:var(--paper); color:var(--ink) }
+body { color:var(--ink) }
+@font-face {
+  font-family:Onest;
+  src:url("Onest.ttf") format("truetype");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root { --ui-font:Onest, "Segoe UI", sans-serif; font-family:var(--ui-font) }
+body, button, input, select, textarea { font-family:var(--ui-font) }
+body main.wrap { max-width:1280px }
+h1, h2 { color:var(--ink) }
+.heading h1 { font-weight:535; letter-spacing:-.038em }
+.card, dialog { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius) }
+time, output { font-variant-numeric:tabular-nums }
+input[type=range] { accent-color:var(--main) }
+.dropdown { border-color:var(--line); background:var(--surface) }
+@media (max-width:850px) {
+  :root[data-theme] { --pad:17px; --gap:13px }
+}
+
+/* The remote uses the user's accent. The landscape belongs to the default studio only. */
+:root:has(.grid:is(.home,.handset)) {
+  --gap:clamp(22px,2.55vw,46px);
+  --pad:clamp(24px,2.1vw,38px);
+  --radius:24px;
+  --voice-size:54px;
+  --round:999px;
+  --display:clamp(30px,2.55vw,42px);
+  --title:20px;
+  --rim-light:#d3dae2;
+  --rim:linear-gradient(165deg,#090e17,#364153);
+  --dial:linear-gradient(155deg,rgb(60,70,84),rgb(29,36,47) 68%,rgb(14,20,29));
+  --dial-edge:#141c26;
+  --dial-ink:#f4f8ff;
+  --dial-lit:#7df5e6;
+  --dial-press:#0e1926;
+  --dial-shadow:inset 0 1px 2px #ffffff75,inset 0 -3px 4px #080f1e,0 3px 4px #101c304d,0 10px 16px #1d283926;
+  --gasket-shadow:inset 0 2px 5px #0009,0 1px 1px #ffffff38;
+  --dial-markings:url("serik-dial.svg") center / contain no-repeat;
+  --step-radius:14px;
+  --key-face:#ffffffc9;
+  --key-ink:#40516a;
+  --key-outline:inset 0 0 0 1px #ffffffd9,0 2px 4px #162a4512,0 6px 10px #19293e06;
+  --label:15px;
+  --small:13px;
+  --caption:13px;
+  --key-size:44px;
+  --turn:150ms;
+  --down:60ms;
+  --travel:2px;
+  --switch-off:#818d9e;
+  --switch-on:var(--main);
+  --switch-knob:var(--key-white);
+  --shade:inset 0 1px 1px #fff,0 1px 2px #14244109,0 16px 48px #2036520d;
+  --key-shadow:inset 0 1px 1px #ffffffbd,0 1px 2px #20303f25,0 3px 6px #20303f0c;
+  --key-down:inset 0 2px 4px #12263229;
+  --stop:#d9422a;
+  --stop-top:#ff724d;
+  --stop-shadow:inset 0 2px 2px #ffffff7a,inset 0 -3px 4px #91201066,0 3px 5px #070d18a6;
+  --stage-ink:#f7ffff;
+  --stage-subtle:#edf7fc;
+  --glass:#1a293dea;
+  --signal:#5af6cb;
+  --idle:#8898ae;
+  --lost:#ff967b;
+  --stage-base:#101d30;
+  --stage-halo:color-mix(in srgb,var(--tone) 38%,#406682);
+  --voice-bg:#172236;
+  --voice-ink:#fff;
+  --voice-shadow:inset 0 1px 1px #ffffff57,0 2px 2px #12223531,0 9px 19px -5px #152c495c;
+  --hardware-shadow:inset 0 1px 1px #ffffff80,0 2px 4px #1724371c,0 6px 12px #1928380a;
+  --key-white:#fff;
+  --stage-shade:linear-gradient(#07151eda,transparent 39%,transparent 58%,#07151ea8);
+  --landscape:url("alatau-dawn.webp");
+  --sun-ink:#fffefa;
+  --sky-veil:transparent;
+  --selected-halo:0 0 0 2px var(--paper),0 0 0 3.5px var(--accent);
+  --sun-size:clamp(18px,1.88vw,36px);
+  --sun-x:12.3%;
+  --scene-left:var(--rail,0px);
+  --horizon:clamp(466px,63svh,645px);
+  --console:#ffffffd9;
+  --mist:#ffffffa3;
+  --ground-shadow:radial-gradient(ellipse,#172536ab 1%,#1d293f57 29%,#51657a1a 52%,transparent 71%);
+  --caster-shadow:drop-shadow(0 14px 10px #18263842);
+  --face-key:#19263a;
+  --face-shadow:inset 0 1px 1px #ffffff47,0 2px 3px #07121d4a,0 5px 12px #0919241a;
+  --wheel:clamp(214px,28svh,302px);
+  --studio-height:clamp(322px,43svh,455px);
+  --robot-height:67%;
+  --edge:20px;
+  --voice-width:184px;
+}
+:root[data-theme=dark]:has(.grid:is(.home,.handset)) {
+  --shade:inset 0 1px 1px #ffffff26,0 14px 40px #0002;
+  --key-shadow:inset 0 1px #ffffff21,0 2px 3px #0004;
+  --key-down:inset 0 2px 5px #0007;
+  --rim-light:#ffffff26;
+  --key-face:#232d3e;
+  --key-ink:#cad6e5;
+  --key-outline:inset 0 1px 1px #ffffff1c,0 2px 4px #060d1799;
+  --face-key:#07111d;
+  --switch-knob:var(--stage-base);
+  --voice-bg:#f2f7ff;
+  --voice-ink:#132134;
+  --voice-shadow:inset 0 1px 1px #fff,0 2px 2px #0c162c66,0 8px 19px #050c1f59;
+  --hardware-shadow:inset 0 1px 1px #ffffff30,0 2px 4px #0003;
+  --landscape:url("alatau-dusk.webp");
+  --sun-ink:#f3f8ff;
+  --sky-veil:#08132157;
+  --console:#1a2231eb;
+  --mist:#202a3ccc;
+  --ground-shadow:radial-gradient(ellipse,#020817 2%,#06101bc4 32%,#070e1a47 52%,transparent 71%);
+  --caster-shadow:drop-shadow(0 14px 9px #050c1e99);
+}
+
+/* The sky continues across the width of the dashboard. It scrolls with SERIK. */
+:root[data-stage=studio][data-scene=plain] body:has(.grid:is(.home,.handset)) {
+  position:relative;
+  &::after {
+    content:""; position:absolute; inset:0 0 auto var(--scene-left); z-index:-1;
+    height:var(--horizon); pointer-events:none;
+    background:linear-gradient(var(--sky-veil) 25%,transparent 35%),
+               radial-gradient(circle at var(--sun-x) 35.4%,var(--sun-ink) calc(var(--sun-size) - 1px),transparent var(--sun-size)),
+               var(--landscape) top left / 100% 100% no-repeat;
+  }
+  & .grid:is(.home,.handset) .hero,
+  & .grid.home :is(.reminders,.projector) {
+    background:transparent; box-shadow:none; border-radius:0;
+  }
+  & .grid.home :is(.reminders,.projector) { padding-inline:0; border-top:1px solid var(--line) }
+  & .grid:is(.home,.handset) .stage { background:none }
+  & .grid:is(.home,.handset) .hero .moods { padding-inline:0; padding-bottom:var(--s1) }
+}
+
+/* The same header is rendered on every signed-in route, including the phone remote. */
+body > header:has(.bar nav) {
+  background:var(--rail-bg);
+  box-shadow:1px 0 var(--line);
+  & .brand { color:var(--ink); letter-spacing:.01em; font-weight:750 }
+  & .brand .robot-mark { background:var(--brand-blue) }
+  & .bar nav a {
+    --nav-ink:color-mix(in srgb,var(--nav-hue,var(--accent)),white var(--nav-lighten));
+    color:var(--muted);
+    font-weight:570;
+    box-shadow:none;
+    border-radius:var(--key-radius);
+  }
+  /* Link the hue to the destination, even if the navigation order changes. */
+  & nav :is([href="#home"],[href="#phone"]) { --nav-hue:#1679b7 }
+  & nav [href="#together"] { --nav-hue:#c44577 }
+  & nav [href="#project"] { --nav-hue:#7954ba }
+  & nav [href="#remind"] { --nav-hue:#ab650d }
+  & nav [href="#arcade"] { --nav-hue:#10816b }
+  & nav [href="#studio"] { --nav-hue:#505fc3 }
+  & nav [href="#profile"] { --nav-hue:#65748b }
+  & .bar nav a .icon {
+    color:var(--nav-ink);
+    background:color-mix(in srgb,currentColor var(--nav-wash),transparent);
+    box-sizing:content-box; width:var(--nav-icon); height:var(--nav-icon);
+    padding:var(--nav-inset); border-radius:var(--nav-curve);
+    flex:none; stroke-width:1.8;
+  }
+  & .bar nav a:hover, & .sfav-entry:hover { color:var(--ink); background:var(--panel) }
+  & .bar nav a[aria-current] { background:var(--panel); color:var(--ink); font-weight:695 }
+  & .bar nav a[aria-current] .icon {
+    stroke-width:2.2;
+    background:color-mix(in srgb,currentColor var(--nav-selected),transparent);
+  }
+  & .bar nav a:active { background:var(--elevated) }
+  & .bar nav a:focus-visible { outline-offset:calc(-1 * var(--focus-width)) }
+  & .sfav-caption strong { color:var(--muted); font-size:var(--nav-label); text-transform:none; letter-spacing:0 }
+  & .sfav-entry { font-size:var(--nav-label); font-weight:640 }
+  & .theme-toggle, & .tools .trigger { color:var(--ink) }
+}
+@media (min-width:851px) {
+  :root:not(.slim) header .bar nav a {
+    gap:calc(var(--s4) - var(--nav-inset));
+    padding-inline:calc(var(--s4) - var(--nav-inset)) var(--s4);
+  }
+  :root:not(.slim) header .sfav-caption { padding-left:var(--s4) }
+}
+@media (min-width:851px) and (max-width:1150px) {
+  :root[data-theme] { --nav-label:12px }
+}
+@media (max-width:850px) {
+  :root:has(body > header nav) { scroll-padding-bottom:var(--bottom-clearance) }
+  body > header:has(.bar nav) {
+    --nav-inset:var(--s1);
+    --nav-curve:9px;
+    & .tools .trigger, & .tools .theme-toggle { min-width:var(--nav-tap); min-height:var(--nav-tap) }
+    & .tools { gap:var(--s1) }
+    & .bar nav { background:var(--surface); border-top:1px solid var(--line) }
+    & .bar nav a { border-radius:0; min-width:0; font-size:clamp(9px,2.55vw,11px) }
+    & .bar nav a[aria-current] { background:none; color:var(--ink) }
+    & .bar nav a[aria-current]:after { background:var(--nav-ink) }
+  }
+  .sfav-compact .sfav-caption strong { font-size:var(--small); text-transform:none; letter-spacing:0 }
+  .sfav-compact .sfav-entry { font-weight:640 }
+}
+body > header:has(nav) :is(button,a):focus-visible,
+body:has(.grid:is(.home,.handset)) :is(button,a,input):focus-visible {
+  outline:var(--focus-width) solid var(--focus);
+  outline-offset:var(--focus-offset);
+}
+
+/* Controls and robot scenery are specific to the two remote screens. */
+body:has(.grid:is(.home,.handset)) {
+  & .heading h1 { font-size:var(--display); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  & .heading-actions { flex:none }
+
+  & .heading .demo:not(.phone):hover { color:var(--ink); background:var(--mist) }
+  & .heading .demo:active { transform:translateY(var(--travel)) }
+  & .heading .demo { border-radius:var(--round); min-height:var(--tap); font-weight:580 }
+  & .heading .demo:not(.phone) { color:var(--ink); opacity:1 }
+  & .heading .demo.phone { background:var(--mist); color:var(--ink); box-shadow:var(--hardware-shadow); border:0 }
+  & .heading .demo.phone:hover { background:var(--surface) }
+  & .pad .arrow:focus-visible { outline-offset:calc(-1 * var(--focus-width)) }
+  & .pad .arrow.active:focus-visible { outline-color:var(--stage-ink) }
+}
+@media (min-width:851px) {
+  body:has(.grid.home) main.wrap { padding-block:var(--pad) var(--s5) }
+  body:has(.grid.home) .heading { margin-bottom:var(--s4) }
+}
+.grid.home { grid-template-columns:minmax(0,1.5fr) minmax(350px,1fr) }
+.grid:is(.home,.handset) {
+  align-items:stretch;
+  gap:var(--s6) var(--gap);
+  & > * { min-width:0 }
+  & > :is(.card,.sfav-compact) {
+    background:var(--surface);
+    border:0;
+    border-radius:var(--radius);
+    box-shadow:var(--shade);
+  }
+  & h2, & .hero .moods h2 {
+    font-size:var(--title); font-weight:615; letter-spacing:-.026em;
+    padding:0; gap:var(--s2); text-wrap:balance;
+  }
+  & .card h2 .symbol { background:none; width:auto; height:auto; color:var(--muted) }
+  & .card h2 .symbol .icon { width:1.08em; height:1.08em; stroke-width:1.85 }
+  & :is(button,a,input) { scroll-margin-block:var(--s3) var(--bottom-clearance) }
+  & button:disabled { cursor:not-allowed; opacity:.46 }
+  & button:not(.talk-target), & a {
+    transition:transform var(--turn) ease, background-color var(--turn), color var(--turn), box-shadow var(--turn);
+  }
+  & :is(.square,.soft,.quick button) {
+    background:var(--panel); color:var(--ink); border:0; border-radius:var(--key-radius);
+    box-shadow:var(--key-shadow);
+  }
+  & :is(.square,.soft,.quick button):enabled:hover, & a.soft:hover { background:var(--elevated); color:var(--accent) }
+  & :is(.square,.soft,.quick button):active:not(:disabled) { box-shadow:var(--key-down); translate:0 var(--travel) }
+  & .hero { padding:0; overflow:hidden }
+  & .hero .stage {
+    height:var(--studio-height);
+    flex:1 0 var(--studio-height);
+    background:var(--stage-base);
+    --focus:var(--signal);
+    font-variant-numeric:tabular-nums;
+  }
+  & .hero .stage .bot { height:var(--robot-height); top:44%; width:auto; max-width:88%; z-index:1 }
+  & .hero .stage .talk-target { inset:11% 19% 21% }
+  & .stage .bot:not(.asleep) { filter:var(--caster-shadow) }
+  & .readout, & .telemetry {
+    display:flex; align-items:center; gap:var(--s3); color:var(--stage-ink);
+  }
+  & .readout {
+    position:absolute; z-index:2; inset:var(--s3) calc(var(--edge) + var(--tap)) auto var(--edge);
+    min-height:28px; font-size:var(--small); line-height:1.25;
+    pointer-events:none;
+  }
+  & .readout strong { font-size:var(--label); font-weight:760; letter-spacing:.035em }
+  & .readout .online {
+    gap:var(--s2); padding:0; border:0; height:auto; min-height:0;
+    font-size:var(--small); font-weight:600; color:var(--stage-subtle); white-space:nowrap;
+    background:none; box-shadow:none; backdrop-filter:none;
+  }
+  & .readout .online b { background:var(--signal); box-shadow:none; flex:none }
+  & .readout .online b:after { display:none }
+  & .readout .online.offline b { background:var(--lost) }
+  & .telemetry { margin-left:var(--s1); font-weight:690; gap:var(--s2) }
+  & .telemetry .icon { width:18px; height:18px; margin-right:var(--s1) }
+  & .telemetry .battery { border-color:currentColor }
+  & .telemetry .battery:before { background:currentColor; width:var(--charge) }
+  & .telemetry .battery:after { background:currentColor }
+  & .readout:has(.offline) .telemetry { visibility:hidden }
+}
+
+.standby .grid:is(.home,.handset) .readout .online:not(.offline) b { background:var(--idle) }
+:root:not([data-stage=studio]) .grid:is(.home,.handset) .stage:after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:var(--stage-shade);
+}
+
+:root[data-stage=studio] .grid:is(.home,.handset) {
+  & .hero .stage {
+    --stage-ink:var(--ink);
+    --stage-subtle:var(--ink);
+    --glass:var(--mist);
+    --signal:#08775b;
+    --lost:#a53723;
+    --focus:#155abc;
+    background:var(--paper);
+  }
+  & .hero .stage::before { content:none; animation:none }
+  & .readout { left:var(--s1) }
+  & .readout strong { display:none }
+  & .readout .online { font-weight:650 }
+  & .hero .stage .face-mode:not(.sound-control) { right:var(--s1); box-shadow:none; background:transparent }
+  & .hero .stage .power-key[aria-checked=true] { color:var(--signal) }
+  & .hero .stage :is(.power-key,.face-mode):enabled:hover { color:var(--ink); background:var(--surface) }
+  & .footprint {
+    position:absolute; top:calc(44% + var(--robot-height) * .47); left:50%; translate:-50% -50%;
+    pointer-events:none; width:min(88%,calc(var(--studio-height) * 1.48)); height:16%;
+    border-radius:50%; background:var(--ground-shadow);
+  }
+}
+:root[data-theme=dark][data-stage=studio] .grid:is(.home,.handset) .hero .stage {
+  --signal:#75f1ce; --lost:#ffa285; --focus:#99e6ff;
+}
+.grid:is(.home,.handset) .hero .stage {
+  & :is(.open-voice,.power-key,.face-mode,.end-motion) {
+    position:absolute; z-index:3; top:auto; bottom:var(--edge);
+    display:inline-flex; align-items:center; justify-content:center;
+    width:var(--voice-size); height:var(--voice-size); min-height:var(--tap);
+    border-radius:var(--round); padding:0; border:0;
+    background:var(--glass); color:var(--stage-ink);
+    box-shadow:var(--hardware-shadow);
+    transition:transform var(--turn),background-color var(--turn),box-shadow var(--turn);
+  }
+  & :is(.power-key,.face-mode,.open-voice) .icon { width:20px; height:20px; color:inherit }
+  & :is(.open-voice,.end-motion) {
+    width:var(--voice-width); left:50%; right:auto; translate:-50% 0;
+    background:var(--voice-bg); color:var(--voice-ink);
+    box-shadow:var(--voice-shadow);
+    gap:var(--s3); font-size:calc(var(--label) + 1px); font-weight:650;
+  }
+  & .open-voice .icon { width:25px; height:25px; stroke-width:2.1 }
+  @media (prefers-reduced-motion:no-preference) {
+    & .open-voice:is(:hover,:focus-visible):enabled .icon g {
+      transform-box:fill-box; transform-origin:center;
+      animation:voice-sample 520ms ease-in-out;
+    }
+    & .open-voice .icon g:nth-child(2) { animation-delay:70ms }
+    & .open-voice .icon g:nth-child(3) { animation-delay:135ms }
+  }
+  & .end-motion { color:var(--stop); font-size:var(--small); line-height:1.1 }
+  &:has(.end-motion:not([hidden])) .open-voice { display:none }
+  & .power-key { left:calc(50% - var(--voice-width) / 2 - var(--s4) - var(--voice-size)) }
+  & .power-key[aria-checked=true] { color:var(--signal) }
+  & .face-mode:not(.sound-control) { top:var(--s1); bottom:auto; right:var(--edge); width:var(--tap); height:var(--tap) }
+  & .sound-control { right:calc(50% - var(--voice-width) / 2 - var(--s4) - var(--voice-size)) }
+  & :is(.power-key,.face-mode):hover:enabled { background:var(--stage-halo); color:var(--stage-ink) }
+  & :is(.open-voice,.end-motion):hover:enabled { background:var(--ink); opacity:1; transform:translateY(-2px); filter:brightness(1.14) }
+  & :is(.power-key,.face-mode,.open-voice,.end-motion):active:enabled {
+    transform:translateY(var(--travel)); box-shadow:var(--key-down); scale:1; transition-duration:var(--down);
+  }
+}
+
+@keyframes voice-sample {
+  30% { transform:scaleY(.45) }
+  65% { transform:scaleY(1.12) }
+}
+
+/* The chosen expression lights up like the robot’s own visor. */
+.grid:is(.home,.handset) .hero .moods {
+  padding:var(--s4) var(--pad) var(--s5); flex:none;
+  & .row { gap:var(--s2) }
+  & h2 > .icon { display:none }
+  & .store-link {
+    padding:0; color:var(--accent); gap:var(--s1); font-size:var(--small);
+    margin:0; min-height:34px; border-radius:var(--s2);
+  }
+  & .store-link:hover { text-decoration:underline; text-underline-offset:var(--s1) }
+  & .mood-scroll button { width:34px; height:34px; border:0; background:var(--panel) }
+  & .choices { gap:var(--s2); margin-top:var(--s3) }
+  & .choices button {
+    border:0; border-radius:var(--key-radius); min-width:0; gap:var(--s2);
+    color:var(--muted); font-size:var(--caption); font-weight:650;
+    padding:var(--s1) 0; background:none; box-shadow:none;
+    line-height:1.35; overflow-wrap:anywhere; transform:none; scale:1;
+    justify-content:start;
+  }
+  & .choices:lang(ru) { grid-template-columns:repeat(5,1fr) }
+  & .choices:lang(ru) :is([data-do="mood:calm"],[data-do="mood:wow"]) { min-width:max-content }
+  & .choices button > span {
+    width:min(86%,74px); height:var(--key-size); max-width:none;
+    border-radius:var(--key-radius); box-shadow:var(--face-shadow);
+    animation:none; scale:1; translate:none;
+    transition:transform var(--turn),box-shadow var(--turn);
+  }
+  & .choices button > span:not(.collectible) { background:var(--key-face); border:0; box-shadow:var(--key-outline) }
+  & .choices button[aria-pressed=false] .face { color:var(--key-ink); filter:none; stroke-width:3.2 }
+  & .choices button[aria-pressed=true] > span:not(.collectible) { background:var(--face-key); border:0; box-shadow:var(--face-shadow),var(--selected-halo) }
+  & .choices .face { width:auto; height:100%; max-width:100%; margin:0 }
+  & .choices button[aria-pressed=true] { color:var(--ink); font-weight:750 }
+  & .choices button[aria-pressed=true] > .collectible { box-shadow:var(--selected-halo) }
+  & .choices button:enabled:hover { color:var(--ink) }
+  & .choices button:enabled:hover > span { transform:translateY(-2px); filter:brightness(1.12) }
+  & .choices button:enabled:active > span {
+    transform:translateY(var(--travel)); filter:brightness(.9); transition-duration:var(--down);
+    box-shadow:var(--key-down);
+  }
+}
+
+/* Control wheel. The four sectors share one rim. Only the key faces travel. */
+.grid:is(.home,.handset) .move {
+  padding:var(--pad);
+  background:var(--console);
+  backdrop-filter:blur(25px);
+  & .row h2 .symbol { display:none }
+  & .row { min-height:34px }
+  & .square { width:var(--tap); height:var(--tap); background:var(--panel); border-radius:50%; box-shadow:none }
+  & .control { flex:1; justify-content:center; padding:var(--s3) 0 var(--s4); gap:var(--s6) }
+  & .hint { font-size:var(--small); color:var(--muted); font-weight:580 }
+  & .pad {
+    width:var(--wheel); max-width:94%; flex:none; border-radius:50%;
+    border:1px solid var(--dial-edge);
+    background:var(--dial); box-shadow:var(--dial-shadow),0 0 0 6px var(--rim-light),0 0 0 7px var(--line);
+    isolation:isolate;
+  }
+  & .pad:before {
+    inset:0; border:0; pointer-events:none; opacity:1;
+    background:var(--dial-markings);
+  }
+  & .pad:after {
+    content:""; position:absolute; inset:29%; z-index:-1; border-radius:50%;
+    background:var(--rim); box-shadow:var(--gasket-shadow);
+  }
+  & .pad .arrow {
+    width:28%; height:28%; color:var(--dial-ink); box-shadow:none;
+    border-radius:50%; background:transparent;
+  }
+  & .pad .arrow .icon {
+    width:46%; height:46%; stroke-width:2; animation:none;
+    transition:transform var(--turn);
+  }
+  & .pad .right .icon { rotate:90deg }
+  & .pad .down .icon { rotate:180deg }
+  & .pad .left .icon { rotate:-90deg }
+  & .pad .arrow:enabled:hover { color:var(--dial-lit); background:var(--dial-press); box-shadow:var(--gasket-shadow) }
+  & .pad .arrow:enabled:is(:active,.active) {
+    background:var(--dial-press); color:var(--dial-lit); box-shadow:var(--gasket-shadow);
+    transition-duration:var(--down);
+  }
+  & .pad .arrow:enabled:is(:active,.active) .icon { transform:scale(.88) }
+  & .pad:has(.arrow:enabled:is(:active,.active))::before {
+    background:conic-gradient(from calc(var(--bearing,0deg) - 35deg),var(--dial-lit) 70deg,transparent 70deg),var(--dial-markings);
+    mask:radial-gradient(closest-side,transparent 95%,#000 96%),url("serik-dial.svg") center/contain no-repeat;
+  }
+  & .pad:has(.right:is(:active,.active)) { --bearing:90deg }
+  & .pad:has(.down:is(:active,.active)) { --bearing:180deg }
+  & .pad:has(.left:is(:active,.active)) { --bearing:270deg }
+  & .pad button:focus-visible { outline:var(--focus-width) solid var(--dial-lit); outline-offset:0 }
+  & .pad .stop {
+    width:34%; height:34%; background:linear-gradient(155deg,var(--stop-top),var(--stop));
+    box-shadow:var(--stop-shadow); border:0;
+  }
+  & .pad .stop i { background:var(--key-white); box-shadow:none; width:31%; border-radius:22% }
+  & .pad .stop:hover { filter:brightness(1.08) }
+  & .pad .stop:active { scale:.95; filter:brightness(.92); box-shadow:var(--key-down) }
+  & .speed-row { gap:var(--s4) }
+  & .steps { gap:0; align-self:center; background:var(--panel); border-radius:var(--step-radius) }
+  & .steps::before { content:""; order:1; width:1px; height:var(--s5); background:var(--line); align-self:center }
+  & .steps .square:last-child { order:2 }
+  & .steps .square .icon { width:18px;height:18px;stroke-width:2.2 }
+  & .steps .square:enabled:hover { background:var(--elevated) }
+  & .steps .square:enabled:active { box-shadow:var(--key-down) }
+  & .steps .square { width:var(--tap); height:var(--tap); background:transparent; border-radius:var(--step-radius); color:var(--ink) }
+  & .shortcuts { border-top:1px solid var(--line); padding-top:var(--s3); margin-top:var(--s3) }
+  & .browse-moves { font-size:var(--small); font-weight:700; color:var(--ink); min-height:36px }
+  & .browse-moves:hover { color:var(--accent) }
+  & .quick button { color:var(--accent); font-size:var(--small); padding:var(--s2) var(--s3) }
+}
+
+.grid:is(.home,.handset) {
+  & .slider { display:block; border:none; padding:0; min-width:0 }
+  & .slider > span { font-size:var(--label); font-weight:570; color:var(--ink); gap:var(--s2) }
+  & .slider .icon { width:19px; height:19px; color:var(--muted) }
+  & .slider output { color:var(--ink); font-variant-numeric:tabular-nums; font-weight:670 }
+  & .slider input:disabled { opacity:.46; cursor:not-allowed }
+  & .slider input { background-size:100% 4px; margin:var(--s1) 0 0; height:28px; clip-path:none; border-radius:var(--s2) }
+  & .switch { position:relative; background:var(--switch-off) }
+  & .switch:after { position:absolute; content:""; inset:-10px -3px; border-radius:inherit }
+  & .switch[aria-checked=true] { background:var(--switch-on) }
+  & .switch[aria-checked=true]:before { background:var(--switch-knob) }
+  & .switch:hover:enabled { box-shadow:0 0 0 4px var(--mint) }
+  & .switch:active:enabled { filter:brightness(.8) }
+  & .switch:disabled { opacity:.46 }
+}
+.grid.home {
+  & :is(.projector,.reminders) { padding:var(--s4) var(--pad); align-content:start }
+  & :is(.projector,.reminders) > .row { min-height:36px }
+  & .reminders .item { padding:var(--s1) 0; gap:var(--s3); min-height:44px }
+  & .reminders .item .type { background:none; color:var(--muted); width:24px }
+  & .reminders .item strong { font-weight:560; overflow-wrap:anywhere }
+  & .reminders .list { margin-top:var(--s2) }
+  & .reminders .list + button { margin-top:var(--s3) }
+  & .reminders .link { min-height:36px; font-size:var(--small) }
+  & .reminders .link:hover { color:var(--ink); text-decoration:underline }
+  & .projectbody { margin-top:var(--s4); gap:var(--s5); grid-template-columns:minmax(0,32%) minmax(0,1fr) }
+  & .preview { margin:0; border-radius:var(--key-radius); border:none; aspect-ratio:1.78 }
+  & .projector:has(.switch[aria-checked=false]) .preview:not(:hover) { filter:saturate(.6) }
+  & .preview:hover img { scale:1.04 }
+  & .power { color:var(--muted); font-size:var(--small) }
+  & .projectctrl .actions { gap:var(--s2); margin-top:var(--s4) }
+  & .projectctrl .soft { font-size:var(--small); padding-inline:var(--s4); background:var(--key-face); box-shadow:var(--key-outline) }
+  & .projectctrl .more { background:none; box-shadow:none; color:var(--accent); padding-inline:var(--s1) }
+  & .projectctrl .more:hover { color:var(--ink); text-decoration:underline }
+}
+@media (min-width:851px) and (max-width:1150px) {
+  :root:has(.grid.home) { --gap:14px; --pad:16px; --title:18px; --small:12px; --label:14px; --caption:11px; --wheel:212px; --studio-height:310px; --horizon:456px; --edge:12px; --voice-width:143px; --voice-size:46px; --display:29px }
+  .grid.home { grid-template-columns:minmax(0,1.23fr) minmax(292px,1fr) }
+  .grid.home .projectbody { display:block }
+  .grid.home .preview { aspect-ratio:3.2; margin-bottom:var(--s3) }
+}
+@media (max-width:850px) {
+  :root:has(.grid:is(.home,.handset)) {
+    --scene-left:0px; --sun-size:16px; --sun-x:13%; --horizon:365px; --voice-size:46px;
+  }
+  :root[data-stage=studio][data-scene=plain] body:has(.grid:is(.home,.handset))::after {
+    top:62px;
+    background-size:100% 100%,100% 100%,153% 100%;
+    background-position:0 0,0 0,11% 0;
+  }
+  body:has(.grid:is(.home,.handset)) {
+    & main.wrap { padding-top:var(--s3); padding-bottom:var(--bottom-clearance) }
+    & .heading { margin-bottom:var(--s3) }
+    & .heading .demo:not(.phone) { display:flex; min-height:var(--tap) }
+    & .heading .demo { display:flex; font-size:12px; min-height:var(--tap) }
+    & .heading .demo .icon { display:block }
+  }
+  .grid.home { grid-template-columns:minmax(0,1fr) }
+}
+
+@media (max-width:850px) {
+  :root:has(.grid.home) {
+    --gap:14px; --pad:18px; --display:24px; --robot-height:55%; --title:18px;
+    --studio-height:clamp(232px,48vw,277px); --wheel:194px;
+    --edge:14px; --voice-width:132px; --caption:12px;
+  }
+}
+:root:has(.grid.handset) {
+  --gap:14px; --pad:16px; --title:17px; --display:21px; --label:14px;
+  --small:12px; --caption:11px; --key-size:32px; --wheel:182px;
+  --studio-height:242px; --edge:12px; --voice-width:138px; --robot-height:60%; --voice-size:46px; --horizon:373px;
+}
+@media (max-width:550px) {
+  :root:has(.grid:is(.home,.handset)) {
+    --gap:12px; --pad:16px; --radius:18px; --key-radius:10px;
+    --display:22px; --title:18px; --label:14px; --small:12px; --caption:12px;
+    --key-size:34px; --studio-height:clamp(210px,27.7svh,258px);
+    --robot-height:59%; --wheel:clamp(164px,20svh,196px);
+    --edge:9px; --voice-width:142px; --horizon:calc(var(--studio-height) + 109px); --voice-size:46px;
+  }
+  body:has(.grid.home) .heading .demo.phone { font-size:0; gap:0; width:var(--tap); padding:0 }
+  body:has(.grid.home) .heading .demo.phone .icon { width:20px; height:20px }
+  body:has(.grid.home) .heading .demo:not(.phone) { display:flex; font-size:var(--small); padding-inline:var(--s1); gap:var(--s1) }
+  body:has(.grid:is(.home,.handset)) .heading { gap:var(--s1); margin-bottom:var(--s1) }
+  .grid:is(.home,.handset) {
+    row-gap:var(--s3);
+    & .hero .stage .bot { top:42% }
+    & .hero .stage .footprint { top:calc(42% + var(--robot-height)*.47) }
+    & .hero .stage .face-mode:not(.sound-control) { top:0 }
+    & .hero .stage .readout { top:var(--s2); gap:var(--s2) }
+  }
+  .grid:is(.home,.handset) {
+    & .hero .moods { padding:var(--s1) var(--s3) var(--s2) }
+    & .hero .moods .choices { gap:var(--s1); margin-top:var(--s1) }
+    & .hero .moods .choices button { letter-spacing:-.022em; gap:var(--s1) }
+    & .hero .stage .open-voice { min-height:var(--tap) }
+
+    & .readout { gap:var(--s2) }
+    & .readout .online { font-size:var(--small) }
+    & .move { padding:var(--s2) var(--pad) var(--s4) }
+    & .move .row { min-height:32px }
+    & .move .row:after { content:attr(data-hint); font-size:11px; width:56%; color:var(--muted); text-align:right }
+    & .move .hint, & .move [data-do=keys] { display:none }
+    & .move .control { padding:var(--s3) 0 var(--s2) }
+    & .move .speed-row { gap:var(--s3) }
+    & .move .steps .square { display:flex; width:var(--tap); height:var(--tap) }
+    & .move .shortcuts { gap:var(--s2); flex-wrap:wrap }
+    & .move .quick button { padding:var(--s2); max-width:92px }
+    & .slider input { margin:0; height:28px }
+    & .sfav-compact { padding:var(--s3) var(--pad) var(--s4) }
+    & .sfav-compact .sfav-entry { padding:0; min-height:54px; gap:var(--s1) }
+  }
+  .grid.home .projectbody { display:block; margin-top:var(--s3) }
+  .grid.home .preview { aspect-ratio:2.4; margin-bottom:var(--s3) }
+  .grid.home :is(.projector,.reminders) { padding:var(--s3) var(--pad) var(--s4) }
+}
+@media (max-width:365px) {
+  :root:has(.grid:is(.home,.handset)) {
+    --edge:8px; --voice-width:122px; --caption:10px; --tap:40px; --small:11px; --display:19px;
+  }
+  .grid:is(.home,.handset) .readout strong { display:none }
+  body:has(.grid.home) .heading .demo:not(.phone) { font-size:0; gap:0; width:var(--tap) }
+  .grid:is(.home,.handset) .hero .stage :is(.open-voice,.end-motion) { font-size:13px }
+  body:has(.grid.home) .heading .demo:not(.phone) .icon { display:block; width:18px; height:18px }
+}
+@media (min-width:851px) and (max-height:810px) {
+  :root:has(.grid.home) { --studio-height:310px; --wheel:210px; --pad:19px; --key-size:38px; --voice-size:48px; --horizon:455px }
+  .grid.home .move .control { gap:var(--s4); padding-block:var(--s3) }
+  .grid.home .hero .moods { padding-top:var(--s2) }
+  .grid.home .hero .moods .choices { margin-top:var(--s1) }
+}
+/* Prioritize the whole direction pad above the mobile navigation on short phones. */
+@media (max-width:709px) and (max-height:710px) {
+  :root:has(.grid:is(.home,.handset)) {
+    --studio-height:clamp(164px,calc(100svh - 404px),210px);
+    --robot-height:51%; --edge:5px; --tap:44px; --voice-size:44px;
+    --wheel:164px; --horizon:calc(var(--studio-height) + 87px);
+    --voice-width:130px; --display:19px;
+  }
+  body:has(.grid:is(.home,.handset)) {
+    & main.wrap { padding-top:0 }
+    & .heading { margin-bottom:0; min-height:var(--tap) }
+  }
+  .grid:is(.home,.handset) {
+    row-gap:var(--s2);
+    & .hero { display:contents }
+    & .hero .moods { grid-row:3; background:var(--surface); border-radius:var(--radius); padding:var(--s3) }
+    & .hero .stage { border-radius:var(--radius) }
+    & .hero .stage .readout { top:0 }
+    & .hero .stage .bot { top:40% }
+    & .hero .stage .footprint { top:calc(40% + var(--robot-height)*.47) }
+    & .move .row { min-height:32px }
+    & .move { padding-block:var(--s2) var(--s4) }
+    & .move .control { flex:none; padding-block:var(--s3) }
+    & .move .hint { display:none }
+  }
+  :root[data-stage=studio][data-scene=plain] .grid:is(.home,.handset) .hero .moods { background:transparent }
+}
+/* A short split window still has room for the stop key beside the robot. */
+@media (min-width:710px) and (max-width:850px) {
+  :root:has(.grid.home) {
+    --pad:14px; --gap:14px; --title:17px; --label:14px; --small:12px;
+    --caption:11px; --key-size:32px; --wheel:168px; --studio-height:226px;
+    --edge:10px; --voice-width:126px; --robot-height:54%; --horizon:340px;
+  }
+  body:has(.grid.home) main.wrap { max-width:none; width:95% }
+  .grid.home {
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    & .sfav-compact { grid-column:1/-1 }
+    & .hero .moods { padding:var(--s3) }
+    & .hero .moods .choices { gap:var(--s1); margin-top:var(--s2) }
+
+    & .move .control { padding:var(--s3) 0; gap:var(--s2) }
+    & .move .shortcuts { padding-top:var(--s2); margin-top:var(--s2) }
+    & .move .hint { line-height:1.25 }
+    & .projectbody { display:block }
+    & .preview { aspect-ratio:2.8; margin-bottom:var(--s3) }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .grid:is(.home,.handset) :is(button,a,input,span,svg,.bot,img),
+  .grid:is(.home,.handset) :is(button,a):before { transition:none !important; animation:none !important }
+}
+
+/* iOS and installed remote */
+@media (max-width:850px) {
+  body > header { padding-top:env(safe-area-inset-top,0px) }
+  body > header .bar nav { padding-bottom:env(safe-area-inset-bottom,0px) }
+  body > header .bar, body > main.wrap, body > header .bar nav {
+    padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)
+  }
+}
+@media (orientation:landscape) and (min-width:851px) and (pointer:coarse) {
+  body > header .bar { padding-left:env(safe-area-inset-left,0px) }
+  body > main.wrap { padding-right:env(safe-area-inset-right,0px) }
+}
+.ios-install { margin-top:var(--s3);color:var(--ink);font-size:14px }
+.ios-install summary { cursor:pointer;padding-block:var(--s3);font-weight:650 }
+.ios-install p { line-height:1.5;color:var(--muted) }
+.installed.launching body::after {
+  content:"";position:fixed;inset:0;z-index:9999;
+  background:var(--paper) url("/serik-demo/static/serik-180.png") center / 96px no-repeat
+}
+#serik-link {
+  width:min(360px,90vw);margin:auto;padding:var(--s6);background:var(--surface);
+  color:var(--ink);border:1px solid var(--line);border-radius:var(--s5);text-align:center
+}
+#serik-link::backdrop { background:#0e1729b8;backdrop-filter:blur(8px) }
+#serik-link img { border-radius:var(--s4);margin-inline:auto }
+#serik-link h2 { display:block;font-size:21px;margin:var(--s4) 0 var(--s2) }
+#serik-link p { color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:var(--s5) }
+#serik-link button { width:100%;min-height:var(--nav-tap);background:var(--ink);color:var(--surface) }

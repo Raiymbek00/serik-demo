@@ -1,0 +1,65 @@
+/* Shared backdrops, remote structure, mobile navigation and pairing. */
+body .stage{background:#e6daca;isolation:isolate}
+body .stage:before{content:"";position:absolute;inset:-2%;background:url("room.png") center/100% 100% no-repeat;mask:none;opacity:1;z-index:-2;animation:room-light 19s ease-in-out alternate infinite;pointer-events:none}
+:root[data-theme=dark] body .stage:before{background-image:linear-gradient(#15212d6b,#1c141a8a),url("room.png")}
+@keyframes room-light{0%{transform:translateX(-1.5%);filter:brightness(.96)}65%{filter:brightness(1.045)}100%{transform:scale(1.03) translateX(1%);filter:brightness(1)}}
+body .stage .orbit{display:block;background:radial-gradient(ellipse,#32180585 0%,#44210973 29%,#5b321526 58%,transparent 70%);width:67%;height:16%;bottom:13%;left:16.5%;filter:blur(4px);border:0;box-shadow:none;animation:none}
+.speed-row,.steps,.browse-moves{display:flex;align-items:center;gap:14px}
+body .move .slider{flex:1;border:0;padding:0;min-width:0}
+body .steps{align-self:end;gap:6px}
+body .move .steps .square{display:flex;width:36px;height:36px;font-size:21px;font-weight:500}
+body .move .shortcuts{border-top:1px solid var(--line);margin-top:15px;padding:15px 0 0;gap:12px;justify-content:space-between;align-items:center}
+.browse-moves{font-size:13px;font-weight:710;gap:7px;white-space:nowrap}
+.browse-moves .icon{width:17px;height:17px}
+.browse-moves .icon:last-child{width:14px}
+body .move .quick{gap:6px;min-width:0}
+body .move .quick button{padding:8px 11px;border-radius:9px;font-size:12px;gap:5px;max-width:108px}
+body .move .quick button .icon{width:15px;color:var(--accent)}
+body .web-box .pair-pin strong{font-variant-numeric:tabular-nums;font-size:clamp(21px,6vw,30px);letter-spacing:.1em;white-space:nowrap}
+body .web-option{color:var(--accent);background:var(--mint);width:100%}
+.web-time{font-size:13px;color:var(--muted)}
+.web-box .pair-manual code{display:block;overflow-wrap:anywhere;font-size:14px}
+.pair-box .web-option{margin-top:10px}
+.web-time time{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--ink)}
+@media(min-width:851px) and (max-width:1160px){
+ body .move .quick button{font-size:11px;padding:8px}
+ body .move .quick button .icon{display:none}
+ .browse-moves{gap:2px;font-size:12px}
+ .browse-moves .icon:last-child{display:none}
+}
+@media(max-width:850px){
+ :root{--pad:18px;--radius:18px;--gap:15px}
+ .rail-scroll{display:contents}
+ .rail-scroll .serik-favs,header nav a.rail-extra{display:none}
+ body main.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom));max-width:620px}
+ header .bar.wrap{height:62px}
+ body .brand{gap:6px;font-size:20px}
+ body .brand img{width:33px}
+ body .heading{margin-bottom:14px;gap:6px}
+ body .heading .demo:not(.phone){display:none}
+ body .heading h1{font-size:24px}
+ body .heading .phone{font-size:12px;min-height:35px;padding:6px 10px}
+ .sfav-compact{display:block;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--pad)}
+ .sfav-compact .sfav-entry{display:inline-flex;width:33.33%;flex-direction:column;gap:7px;padding:9px 0 2px;font-size:12px}
+ .sfav-compact .sfav-entry span{max-width:100%}
+ .sfav-compact .sfav-items{display:flex}
+ .sfav-compact .sfav-items .sfav-entry{width:auto;min-width:0;flex:1}
+}
+@media(max-width:420px){
+ body .heading h1{font-size:20px}
+ .browse-moves{gap:3px;font-size:12px}
+ body .move .quick button{font-size:11px;padding-inline:7px}
+}
+@media(max-width:365px){
+ body .heading .phone{font-size:0;gap:0}
+ body .move .quick button .icon{display:none}
+ .browse-moves .icon:last-child{display:none}
+ body .move .shortcuts{gap:5px}
+}
+.still-background .stage:before,.still-background .ambient .ambient-wash{animation:none}
+@media(prefers-reduced-motion:no-preference) and (min-width:851px){
+ :root:not(.still-background) .ambient:after{content:"";position:absolute;inset:-35%;background:linear-gradient(122deg,transparent 54%,#dc944813 58%,transparent 59%,#eca14712 60%,#ebb96b0a 66%,transparent 67%);animation:window-glow 17s ease-in-out infinite alternate}
+ @keyframes window-glow{from{transform:translateX(-15%)}to{transform:translateX(14%)}}
+}
+@media(prefers-reduced-motion:reduce){body .stage:before,.ambient .ambient-wash{animation:none}}
+

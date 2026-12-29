@@ -1,0 +1,14 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="rim" x2=".5" y2="1"><stop stop-color="#fffcb0"/><stop offset=".52" stop-color="#ffde4b"/><stop offset="1" stop-color="#fda815"/></linearGradient>
+  <linearGradient id="core" x2=".3" y2="1"><stop stop-color="#ffba17"/><stop offset="1" stop-color="#ffdf49"/></linearGradient>
+  <path id="star" d="M32 13l5.9 11.7 13 2-9.4 9.2 2.1 12.9L32 42.7l-11.6 6.1 2.1-12.9-9.4-9.2 13-2z"/>
+</defs>
+<circle cx="32" cy="34" r="29" fill="#d57b00"/>
+<circle cx="32" cy="30" r="28.5" fill="url(#rim)" stroke="#f9a508" stroke-width="2.8"/>
+<circle cx="32" cy="31" r="22.5" fill="#fff393"/>
+<circle cx="32" cy="30" r="21.5" fill="url(#core)" stroke="#e59008" stroke-width="2"/>
+<use href="#star" fill="#fff8a6" transform="translate(0 1.4)"/>
+<use href="#star" fill="#d87a05"/>
+<path d="M12 17q4-7 14-10" stroke="#fffed3" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

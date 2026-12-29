@@ -1,0 +1,106 @@
+/* The same six eyes work in small controls, a robot visor and the full display. */
+.stage.freeze .eye{animation:none}
+.sw-kitty{--soft:#f3ffe9;--tint:#b7f8bb}.fx-kitty{--glow:#a2ff7a}
+.sw-pixel{--soft:#ffedf8;--tint:#ffb2d5}.fx-pixel{--glow:#ff62ab}
+.sw-spiral{--soft:#f2ecff;--tint:#c3c4ff}.fx-spiral{--glow:#be9bff}
+.sw-nova{--soft:#f5efff;--tint:#c6a3ff}.fx-nova{--glow:#c6afff}
+.sw-equalizer{--soft:#defafa;--tint:#e5caff}.fx-equalizer{--glow:#77f6ff}
+.sw-crystal{--soft:#e8f7ff;--tint:#a7e2ff}.fx-crystal{--glow:#5fe2ff}
+.eye.fx-kitty>g{animation:blink 3.8s ease-in-out infinite}
+.eye.fx-kitty>g>g{transform-origin:0 0;transform-box:view-box}
+.eye.fx-pixel>g{animation:pixel-beat 1.7s ease-in-out infinite}
+.eye.fx-spiral>g{animation:spin 3s linear infinite;transform-box:view-box}
+.eye.fx-spiral+.eye>g{animation-direction:reverse}
+.eye.fx-nova>g{animation:beat 3s ease-in-out infinite}
+.eye.fx-nova+.eye>g{animation-delay:-1.3s}
+.eye.fx-equalizer rect{transform-box:fill-box;transform-origin:center;animation:level-bars .72s ease-in-out infinite alternate}
+.eye.fx-equalizer rect:nth-child(2){animation-delay:-.8s}
+.eye.fx-equalizer rect:nth-child(3){animation-delay:-.45s}
+.eye.fx-equalizer rect:nth-child(4){animation-delay:-1.3s}
+.eye.fx-equalizer rect:nth-child(5){animation-delay:-.6s}
+.eye.fx-equalizer+.eye rect{animation-direction:alternate-reverse}
+.eye.fx-crystal>g{animation:twinkle 3.2s ease-in-out infinite}
+.eye.fx-crystal+.eye>g{animation-delay:-.6s}
+@keyframes pixel-beat{0%,45%,100%{transform:scale(.87)}15%,30%{transform:scale(1.04)}22%{transform:scale(.95)}}
+@keyframes level-bars{0%,85%{transform:scaleY(.45)}40%,100%{transform:scaleY(1)}}
+
+/* Shop cards */
+.sw-classic{--soft:#e8fbff;--tint:#a4f4f8}
+.sw-mint{--soft:#e5fff1;--tint:#95f7c6}
+.sw-sunset{--soft:#fff4d9;--tint:#ffb5a5}
+.sw-ocean{--soft:#e5faff;--tint:#a0c7ff}
+.sw-sakura{--soft:#ffeef7;--tint:#ffaad1}
+.sw-aurora{--soft:#dffff6;--tint:#bdb2ff}
+.sw-rainbow{--soft:#fff1bc;--tint:#b5d3ff}
+.sw-rainbow .offer-art{background:linear-gradient(135deg,#ffd2df,#ffe7bb,#b4ffec,#c8d3ff)}
+.sw-nod{--soft:#eafffc;--tint:#aaefdf;--shine:#32ffe7;--mark:#0aa99a}
+.sw-bounce{--soft:#fff8db;--tint:#ffd88e;--shine:#ffdb54;--mark:#f6910e}
+.sw-zigzag{--soft:#e8f6ff;--tint:#97ceff;--shine:#65e4ff;--mark:#2788e8}
+.sw-samba{--soft:#ffe9fc;--tint:#ffb0db;--shine:#ff8ad2;--mark:#f649a2}
+.sw-glide{--soft:#f6eaff;--tint:#cebaff;--shine:#cfadff;--mark:#9671f2}
+.sw-orbit{--soft:#e9f1ff;--tint:#b2b4ff;--shine:#aaa8ff;--mark:#675af9}
+.sw-rocket{--soft:#ffefd8;--tint:#ffaf95;--shine:#ff966a;--mark:#ff6536}
+.token-marks{color:var(--mark)}
+.effect-token{display:block;width:64%;max-width:124px;overflow:visible;filter:drop-shadow(0 6px 4px #0b213232)}
+.effect-token .token-bloom{filter:blur(5px)}
+.token-eyes{filter:drop-shadow(0 0 3px var(--shine))}
+.effect-token>g{transform-origin:65px 44px}
+.token-nod{transform:rotate(-8deg)}
+.token-bounce{transform:translateY(-6px) scale(.93)}
+.token-zigzag{transform:translateX(5px) rotate(9deg) scale(.91)}
+.token-samba{transform:rotate(-13deg) translateY(2px)}
+.token-glide{transform:rotate(7deg) translateY(4px) scale(.94)}
+.token-rocket{transform:translateY(-11px) scale(.91)}
+@media(max-width:1110px){
+  .effect-token{width:73%}
+}
+@media(max-width:550px){
+  .effect-token{width:78%;max-width:95px;filter:drop-shadow(0 3px 3px #0b213232)}
+}
+
+/* Color follows the physical trim, independently of the active expression. */
+.led-trim,.dance-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.led-haze{opacity:.52;filter:blur(7px)}
+.led-halo{filter:blur(1.8px)}
+.led-sweep{stroke-dasharray:12 112;animation:led-chase var(--period,3.4s) ease-in-out infinite}
+.bot[data-lamp=mint]{--bloom:#2cff8d;--period:5s}
+.bot[data-lamp=sunset]{--bloom:#ff8251;--period:7s}
+.bot[data-lamp=ocean]{--bloom:#008dff;--period:3.6s}
+.bot[data-lamp=sakura]{--bloom:#ff50b0;--period:5s}
+.bot[data-lamp=aurora]{--bloom:#6261ff;--period:2.9s}
+.bot[data-lamp=rainbow]{--bloom:#ff5da9;--period:2.4s}
+.bot[data-lamp]:where(:not([data-lamp=classic])):before{content:"";position:absolute;inset:68% -14% -10%;z-index:-1;background:radial-gradient(ellipse,var(--bloom) 13%,transparent 68%);opacity:.68;animation:led-pulse var(--period) ease-in-out infinite alternate}
+.bot[data-lamp=aurora]:before{background:radial-gradient(35% 49% at 35% 50%,#9849ff,transparent),radial-gradient(35% 49% at 65% 50%,#04edbe,transparent)}
+.bot[data-lamp=rainbow]:before{background:radial-gradient(28% 45% at 28% 50%,#ff8040,transparent),radial-gradient(30% 45% at 50% 50%,#1bff93,transparent),radial-gradient(28% 45% at 72% 50%,#6131ff,transparent)}
+.bot[data-lamp=ocean] .led-sweep,.bot[data-lamp=sakura] .led-sweep{animation-direction:alternate}
+.bot[data-lamp=mint] .led-sweep{animation:led-pulse 2s ease-in-out infinite alternate;stroke-dasharray:none}
+.bot[data-lamp=sakura] .led-sweep{stroke-dasharray:1 12}
+.bot[data-lamp=rainbow] .led-sweep{stroke-dasharray:5 28;animation-timing-function:linear}
+@keyframes led-chase{from{stroke-dashoffset:17}to{stroke-dashoffset:-107}}
+@keyframes led-pulse{from{opacity:.28}to{opacity:.8}}
+
+/* Motion accents use the same four-second clock as the body. */
+.dance-fx{filter:drop-shadow(0 1px 2px #ffffffaa);animation:dance-accents 4s ease-in-out}
+.bot[data-effect=rocket] .dance-fx{animation-name:jet-lift}
+.bot[data-effect=orbit] .dance-fx{animation-name:planet-pass}
+@keyframes dance-accents{
+  0%,50%,100%{opacity:0;transform:translateY(9%)}
+  18%,68%{opacity:1;transform:translateY(3%)}
+  40%,90%{opacity:1;transform:translateY(-1%)}
+  49%,99%{opacity:0;transform:translateY(-3%)}
+}
+@keyframes jet-lift{
+  0%,31%,86%,100%{opacity:0}
+  40%,49%,56%,63%,71%,77%{opacity:1;transform:translateY(1%)}
+  46%,53%,60%,68%,74%,81%{opacity:.72;transform:translateY(-2%)}
+}
+@keyframes planet-pass{
+  0%,50%,100%{opacity:0;transform:rotate(-15deg)}
+  14%,64%{opacity:1;transform:rotate(-4deg)}
+  34%,84%{opacity:1;transform:rotate(9deg)}
+  49%,99%{opacity:0;transform:rotate(16deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bot[data-lamp]:before{animation:none!important}
+ .led-sweep{display:none}
+}
